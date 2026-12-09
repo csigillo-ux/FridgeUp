@@ -8,13 +8,13 @@
 <body>
 <x-dc>
 <helmet>
-<title>FridgeUp! &mdash; Track expiry dates, waste less food</title>
-<meta name="description" content="FridgeUp! keeps track of expiry dates and warns you before food goes bad. Scan a barcode or photograph the date. Free on iOS and Android." />
+<title>FridgeUp! &mdash; Food expiry tracker with expiry date reminders</title>
+<meta name="description" content="Food expiry tracker for your fridge, freezer and pantry: scan a barcode, photograph the expiry date, get reminders and cut food waste. Free on iOS and Android." />
 <link rel="icon" href="assets/icon.jpg" />
 <link rel="apple-touch-icon" href="assets/icon.jpg" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="FridgeUp! &mdash; No more food thrown away because you forgot" />
-<meta property="og:description" content="Expiry dates tracked, notifications in time. Free on iOS and Android." />
+<meta property="og:title" content="FridgeUp! &mdash; Track food expiry dates. Waste less food." />
+<meta property="og:description" content="FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad." />
 <meta property="og:image" content="https://fridgeup.app/assets/og-image.jpg" />
 <meta property="og:url" content="https://fridgeup.app/" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -37,6 +37,7 @@ html { scroll-behavior: smooth; }
     </a>
     <div style="display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; font-size: 15px; font-weight: 500;">
       <a href="#features">{{ t.navFeatures }}</a>
+      <a href="#shared">{{ t.navShared }}</a>
       <a href="#how">{{ t.navHow }}</a>
       <a href="#pro">{{ t.navPro }}</a>
       <a href="#story">{{ t.navStory }}</a>
@@ -119,6 +120,32 @@ html { scroll-behavior: smooth; }
         <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">{{ t.ipadTitle }}</h3>
         <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">{{ t.ipadBody }}</p>
       </div>
+    </div>
+  </div>
+
+  <div id="shared" style="max-width: 1180px; margin: clamp(90px, 12vw, 150px) auto 0; padding: 0 clamp(20px, 5vw, 48px);">
+    <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 28px; padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(30px, 5vw, 64px); align-items: center;">
+      <div>
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">{{ t.sharedTag }}</span>
+        <h2 style="margin: 12px 0 16px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700;">{{ t.sharedTitle }}</h2>
+        <p style="margin: 0 0 28px; font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 30em; text-wrap: pretty;">{{ t.sharedBody }}</p>
+        <ol style="margin: 0 0 30px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px;">
+          <sc-for list="{{ sharedSteps }}" as="st" hint-placeholder-count="3">
+            <li style="display: flex; align-items: flex-start; gap: 14px;">
+              <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #1e2140; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600;">{{ st.n }}</span>
+              <div style="padding-top: 3px;">
+                <h3 style="margin: 0 0 4px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600;">{{ st.title }}</h3>
+                <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">{{ st.body }}</p>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: #eceaf6; border-radius: 999px; padding: 9px 16px; font-size: 14.5px; font-weight: 600; color: #1e2140;"><span aria-hidden="true" style="color: #6f56a0;">&#9733;</span>{{ t.sharedCreate }}</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: #e4f3ea; border-radius: 999px; padding: 9px 16px; font-size: 14.5px; font-weight: 600; color: #1e2140;"><span aria-hidden="true" style="color: #2f9e57;">✓</span>{{ t.sharedJoin }}</span>
+        </div>
+      </div>
+      <img src="assets/shot-shared.jpg" alt="{{ t.sharedAlt }}" loading="lazy" style="display: block; width: 100%; max-width: 380px; margin: 0 auto; border-radius: 16px; filter: drop-shadow(0 24px 50px rgba(30,33,64,0.16));">
     </div>
   </div>
 
@@ -300,10 +327,10 @@ html { scroll-behavior: smooth; }
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;it&quot;,&quot;de&quot;,&quot;fr&quot;,&quot;es&quot;,&quot;pt&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Site&quot;},&quot;showProFeatures&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Site&quot;}}">
 const S = {
   en: {
-    navFeatures: "Features", navHow: "How it works", navPro: "Pro", navStory: "The story",
+    navFeatures: "Features", navShared: "Shared fridge", navHow: "How it works", navPro: "Pro", navStory: "The story",
     heroBadge: "Out now on iOS and Android",
-    heroTitle: "No more food thrown away because you forgot.",
-    heroBody: "FridgeUp! keeps track of expiry dates and warns you before food goes bad. Add products by scanning a barcode or photographing the expiry date.",
+    heroTitle: "Track food expiry dates. Waste less food.",
+    heroBody: "FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad.",
     cta: "Download on the App Store", ctaNote: "Free download", gplay: "Get it on Google Play",
     ipadTag: "Free", ipadTitle: "Optimised for iPad too", ipadBody: "The same app on iPhone and iPad, with your lists in sync through iCloud.",
     featTitle: "Everything in your fridge, with a date on it.",
@@ -311,7 +338,7 @@ const S = {
     howTitle: "Three steps, a few seconds.",
     screensTitle: "A look inside the app",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "one-time purchase, no subscription",
-    proBody: "The free app already does the important part. Pro adds separate lists and a few things that make it yours.",
+    proBody: "The free app already does the important part. Pro adds separate lists, lets you create a Shared fridge and brings a few things that make the app yours. Joining an existing group stays free for everyone.",
     revTitle: "What people say", revNote: "Reviews from the App Store, in the original language",
     storyTag: "The story", storyTitle: "One person, one fridge full of expired food",
     storyBody: "My name is Carmelo. FridgeUp! came out of a fridge full of forgotten, expired food \u2014 one more time throwing away food because I hadn't noticed in time. I'm not a programmer by trade: I learned Swift by writing this app, in my spare time, with help from AI. No team, no company: just me wanting to solve a problem of my own.",
@@ -337,7 +364,16 @@ const S = {
       { n: "2", title: "Say where it lives", body: "Fridge, Freezer or Pantry." },
       { n: "3", title: "Get warned in time", body: "A notification before it expires, not after." }
     ],
-    proItems: ["Separate lists: Fridge, Freezer, Pantry", "Shared fridge: create a group, the same list for everyone", "Widget with expiry dates on the home screen", "5 exclusive themes", "5 alternative app icons"],
+    proItems: ["Separate lists: Fridge, Freezer, Pantry", "Shared fridge: create a group and invite others with a code or QR code (joining is free)", "Widget with expiry dates on the home screen", "5 exclusive themes", "5 alternative app icons"],
+    sharedTag: "Shared fridge", sharedTitle: "Share your fridge: one list for everyone at home.",
+    sharedBody: "Family or flatmates: create a group, and everyone in it shares the same food list.",
+    sharedCreate: "Creating a group: Pro", sharedJoin: "Joining a group: free",
+    sharedAlt: "Shared fridge in FridgeUp!: group members, invite code and QR code",
+    sharedSteps: [
+      { n: "1", title: "Create a group", body: "Open Shared fridge in the app and create a group. This requires FridgeUp! Pro." },
+      { n: "2", title: "Invite with a code or QR code", body: "Send the invite code, or show the QR code so the others can scan it with their phone's camera." },
+      { n: "3", title: "Others join for free", body: "Joining an existing group is free, no Pro needed." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Expired, expiring soon, fresh \u2014 sorted by urgency." },
       { src: "assets/shot-scan.jpg", caption: "Barcode and date scanning, straight from the camera." },
@@ -348,10 +384,10 @@ const S = {
     ]
   },
   it: {
-    navFeatures: "Funzioni", navHow: "Come funziona", navPro: "Pro", navStory: "La storia",
+    navFeatures: "Funzioni", navShared: "Frigo condiviso", navHow: "Come funziona", navPro: "Pro", navStory: "La storia",
     heroBadge: "Disponibile su iOS e Android",
-    heroTitle: "Niente pi\u00f9 cibo buttato per dimenticanza.",
-    heroBody: "FridgeUp! tiene traccia delle scadenze alimentari e avvisa prima che il cibo vada a male. Aggiungi i prodotti scansionando il codice a barre o fotografando la data di scadenza.",
+    heroTitle: "Controlla le scadenze alimentari. Spreca meno cibo.",
+    heroBody: "FridgeUp! è l'app per tenere d'occhio le scadenze alimentari di frigo, freezer e dispensa. Scansiona il codice a barre, fotografa la data di scadenza e ricevi un promemoria prima che il cibo vada a male.",
     cta: "Scarica su App Store", ctaNote: "Download gratuito", gplay: "Disponibile su Google Play",
     ipadTag: "Gratis", ipadTitle: "Ottimizzata anche per iPad", ipadBody: "La stessa app su iPhone e iPad, con le liste sincronizzate via iCloud.",
     featTitle: "Tutto quello che hai in frigo, con la sua data.",
@@ -359,7 +395,7 @@ const S = {
     howTitle: "Tre passi, una manciata di secondi.",
     screensTitle: "Uno sguardo dentro l'app",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "acquisto unico, nessun abbonamento",
-    proBody: "L'app gratuita fa gi\u00e0 la parte importante. Pro aggiunge le liste separate e qualche cosa in pi\u00f9 per farla tua.",
+    proBody: "L'app gratuita fa già la parte importante. Pro aggiunge le liste separate, ti permette di creare un Frigo condiviso e qualche cosa in più per farla tua. Entrare in un gruppo esistente resta gratis per tutti.",
     revTitle: "Cosa dicono", revNote: "Recensioni dall'App Store, in lingua originale",
     storyTag: "La storia", storyTitle: "Una persona, un frigo pieno di roba scaduta",
     storyBody: "Mi chiamo Carmelo. FridgeUp! \u00e8 nato da un frigo pieno di roba scaduta e dimenticata \u2014 l'ennesima volta che buttavo cibo perch\u00e9 non mi ero accorto in tempo. Non sono un programmatore di mestiere: ho imparato Swift scrivendo questa app, nel tempo libero, con l'aiuto dell'AI. Nessun team, nessuna azienda: solo io che volevo risolvere un problema mio.",
@@ -385,7 +421,16 @@ const S = {
       { n: "2", title: "Di' dove lo metti", body: "Frigo, Freezer o Dispensa." },
       { n: "3", title: "Fatti avvisare in tempo", body: "Una notifica prima che scada, non dopo." }
     ],
-    proItems: ["Liste separate: Frigo, Freezer, Dispensa", "Frigo condiviso: crea un gruppo, la stessa lista per tutti", "Widget con le scadenze sulla home", "5 temi esclusivi", "5 icone alternative dell'app"],
+    proItems: ["Liste separate: Frigo, Freezer, Dispensa", "Frigo condiviso: crea un gruppo e invita gli altri con un codice o un QR (entrare è gratis)", "Widget con le scadenze sulla home", "5 temi esclusivi", "5 icone alternative dell'app"],
+    sharedTag: "Frigo condiviso", sharedTitle: "Condividi il frigo: una lista sola per tutta la casa.",
+    sharedBody: "Famiglia o coinquilini: crea un gruppo e tutti i membri condividono la stessa lista di alimenti.",
+    sharedCreate: "Creare un gruppo: Pro", sharedJoin: "Entrare in un gruppo: gratis",
+    sharedAlt: "Frigo condiviso in FridgeUp!: membri del gruppo, codice d'invito e QR",
+    sharedSteps: [
+      { n: "1", title: "Crea un gruppo", body: "Apri la funzione Frigo condiviso nell'app e crea un gruppo. Serve FridgeUp! Pro." },
+      { n: "2", title: "Invita con un codice o un QR", body: "Manda il codice d'invito, oppure mostra il QR da inquadrare con la fotocamera del telefono." },
+      { n: "3", title: "Gli altri entrano gratis", body: "Entrare in un gruppo già esistente è gratuito, senza Pro." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Scaduto, in scadenza, fresco \u2014 ordinati per urgenza." },
       { src: "assets/shot-scan.jpg", caption: "Scansione di codice a barre e data, dalla fotocamera." },
@@ -396,10 +441,10 @@ const S = {
     ]
   },
   de: {
-    navFeatures: "Funktionen", navHow: "So funktioniert's", navPro: "Pro", navStory: "Die Geschichte",
+    navFeatures: "Funktionen", navShared: "Gemeinsamer Kühlschrank", navHow: "So funktioniert's", navPro: "Pro", navStory: "Die Geschichte",
     heroBadge: "Jetzt f\u00fcr iOS und Android",
-    heroTitle: "Kein Essen mehr, das aus Vergesslichkeit im M\u00fcll landet.",
-    heroBody: "FridgeUp! beh\u00e4lt die Ablaufdaten im Blick und warnt dich, bevor Lebensmittel schlecht werden. Produkte f\u00fcgst du hinzu, indem du den Barcode scannst oder das Datum abfotografierst.",
+    heroTitle: "Ablaufdaten im Blick behalten. Weniger Lebensmittel wegwerfen.",
+    heroBody: "FridgeUp! behält die Ablaufdaten deiner Lebensmittel in Kühlschrank, Gefrierfach und Vorrat im Blick. Barcode scannen, Ablaufdatum fotografieren – und du wirst erinnert, bevor etwas schlecht wird.",
     cta: "Im App Store laden", ctaNote: "Kostenloser Download", gplay: "Jetzt bei Google Play",
     ipadTag: "Gratis", ipadTitle: "Auch f\u00fcrs iPad optimiert", ipadBody: "Dieselbe App auf iPhone und iPad, die Listen per iCloud synchron.",
     featTitle: "Alles im K\u00fchlschrank, mit Datum.",
@@ -407,7 +452,7 @@ const S = {
     howTitle: "Drei Schritte, ein paar Sekunden.",
     screensTitle: "Ein Blick in die App",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "Einmalkauf, kein Abo",
-    proBody: "Die kostenlose App erledigt schon das Wichtigste. Pro bringt getrennte Listen und ein paar Extras dazu.",
+    proBody: "Die kostenlose App erledigt schon das Wichtigste. Pro bringt getrennte Listen, lässt dich einen Gemeinsamen Kühlschrank erstellen und bietet ein paar Extras dazu. Einer bestehenden Gruppe beizutreten bleibt für alle kostenlos.",
     revTitle: "Was Nutzer sagen", revNote: "Bewertungen aus dem App Store, im Original",
     storyTag: "Die Geschichte", storyTitle: "Eine Person, ein K\u00fchlschrank voll Abgelaufenem",
     storyBody: "Ich hei\u00dfe Carmelo. FridgeUp! ist aus einem K\u00fchlschrank voller vergessener, abgelaufener Lebensmittel entstanden \u2014 wieder einmal warf ich Essen weg, weil ich es nicht rechtzeitig gemerkt hatte. Ich bin kein Programmierer von Beruf: Swift habe ich gelernt, indem ich diese App in meiner Freizeit geschrieben habe, mit Hilfe von KI. Kein Team, keine Firma: nur ich, der ein eigenes Problem l\u00f6sen wollte.",
@@ -433,7 +478,16 @@ const S = {
       { n: "2", title: "Ort ausw\u00e4hlen", body: "K\u00fchlschrank, Gefrierfach oder Vorrat." },
       { n: "3", title: "Rechtzeitig gewarnt werden", body: "Eine Benachrichtigung vor dem Ablauf, nicht danach." }
     ],
-    proItems: ["Getrennte Listen: K\u00fchlschrank, Gefrierfach, Vorrat", "Geteilter K\u00fchlschrank: Gruppe erstellen, dieselbe Liste f\u00fcr alle", "Widget mit Ablaufdaten auf dem Homescreen", "5 exklusive Themes", "5 alternative App-Icons"],
+    proItems: ["Getrennte Listen: K\u00fchlschrank, Gefrierfach, Vorrat", "Gemeinsamer Kühlschrank: Gruppe erstellen und per Code oder QR-Code einladen (Beitreten ist gratis)", "Widget mit Ablaufdaten auf dem Homescreen", "5 exklusive Themes", "5 alternative App-Icons"],
+    sharedTag: "Gemeinsamer Kühlschrank", sharedTitle: "Teile deinen Kühlschrank: eine Liste für alle zu Hause.",
+    sharedBody: "Familie oder Mitbewohner: Erstelle eine Gruppe – alle Mitglieder teilen dieselbe Lebensmittelliste.",
+    sharedCreate: "Gruppe erstellen: Pro", sharedJoin: "Gruppe beitreten: gratis",
+    sharedAlt: "Gemeinsamer Kühlschrank in FridgeUp!: Mitglieder, Einladungscode und QR-Code",
+    sharedSteps: [
+      { n: "1", title: "Gruppe erstellen", body: "Öffne in der App den Gemeinsamen Kühlschrank und erstelle eine Gruppe. Dafür brauchst du FridgeUp! Pro." },
+      { n: "2", title: "Per Code oder QR-Code einladen", body: "Schick den Einladungscode oder zeig den QR-Code, den die anderen mit der Handykamera scannen." },
+      { n: "3", title: "Beitreten ist kostenlos", body: "Einer bestehenden Gruppe beizutreten ist gratis, ganz ohne Pro." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Abgelaufen, l\u00e4uft ab, frisch \u2014 nach Dringlichkeit sortiert." },
       { src: "assets/shot-scan.jpg", caption: "Barcode und Datum direkt mit der Kamera scannen." },
@@ -444,10 +498,10 @@ const S = {
     ]
   },
   fr: {
-    navFeatures: "Fonctions", navHow: "Comment ça marche", navPro: "Pro", navStory: "L'histoire",
+    navFeatures: "Fonctions", navShared: "Frigo partagé", navHow: "Comment ça marche", navPro: "Pro", navStory: "L'histoire",
     heroBadge: "Disponible sur iOS et Android",
-    heroTitle: "Plus de nourriture jetée parce que tu as oublié.",
-    heroBody: "FridgeUp! suit les dates de péremption et te prévient avant que les aliments ne se gâtent. Ajoute tes produits en scannant le code-barres ou en photographiant la date.",
+    heroTitle: "Suis les dates de péremption. Gaspille moins de nourriture.",
+    heroBody: "FridgeUp! suit les dates de péremption de ton frigo, de ton congélateur et de ton garde-manger. Scanne le code-barres, photographie la date de péremption et reçois un rappel avant que les aliments ne se gâtent.",
     cta: "Télécharger dans l'App Store", ctaNote: "Téléchargement gratuit", gplay: "Disponible sur Google Play",
     ipadTag: "Gratuit", ipadTitle: "Optimisée aussi pour iPad", ipadBody: "La même app sur iPhone et iPad, avec tes listes synchronisées via iCloud.",
     featTitle: "Tout ton frigo, avec une date.",
@@ -455,7 +509,7 @@ const S = {
     howTitle: "Trois étapes, quelques secondes.",
     screensTitle: "Un aperçu de l'app",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "achat unique, sans abonnement",
-    proBody: "L'app gratuite fait déjà l'essentiel. Pro ajoute des listes séparées et quelques extras pour la personnaliser.",
+    proBody: "L'app gratuite fait déjà l'essentiel. Pro ajoute des listes séparées, te permet de créer un Frigo partagé et apporte quelques extras pour la personnaliser. Rejoindre un groupe existant reste gratuit pour tout le monde.",
     revTitle: "Ce qu'en disent les utilisateurs", revNote: "Avis de l'App Store, dans la langue d'origine",
     storyTag: "L'histoire", storyTitle: "Une personne, un frigo plein d'aliments périmés",
     storyBody: "Je m'appelle Carmelo. FridgeUp! est né d'un frigo plein d'aliments oubliés et périmés — une fois de plus, j'avais jeté de la nourriture parce que je ne m'en étais pas aperçu à temps. Je ne suis pas programmeur de métier : j'ai appris Swift en écrivant cette app pendant mon temps libre, avec l'aide de l'IA. Pas d'équipe, pas d'entreprise : juste moi, qui voulais résoudre un problème qui était le mien.",
@@ -481,7 +535,16 @@ const S = {
       { n: "2", title: "Dis où il se trouve", body: "Frigo, congélateur ou garde-manger." },
       { n: "3", title: "Sois prévenu à temps", body: "Une notification avant la péremption, pas après." }
     ],
-    proItems: ["Listes séparées : frigo, congélateur, garde-manger", "Frigo partagé : crée un groupe, la même liste pour tous", "Widget avec les dates de péremption sur l'écran d'accueil", "5 thèmes exclusifs", "5 icônes d'app alternatives"],
+    proItems: ["Listes séparées : frigo, congélateur, garde-manger", "Frigo partagé : crée un groupe et invite les autres avec un code ou un QR (rejoindre est gratuit)", "Widget avec les dates de péremption sur l'écran d'accueil", "5 thèmes exclusifs", "5 icônes d'app alternatives"],
+    sharedTag: "Frigo partagé", sharedTitle: "Partage ton frigo : une seule liste pour toute la maison.",
+    sharedBody: "Famille ou colocataires : crée un groupe, et tous ses membres partagent la même liste d'aliments.",
+    sharedCreate: "Créer un groupe : Pro", sharedJoin: "Rejoindre un groupe : gratuit",
+    sharedAlt: "Frigo partagé dans FridgeUp! : membres du groupe, code d'invitation et QR",
+    sharedSteps: [
+      { n: "1", title: "Crée un groupe", body: "Ouvre la fonction Frigo partagé dans l'app et crée un groupe. Il faut FridgeUp! Pro." },
+      { n: "2", title: "Invite avec un code ou un QR", body: "Envoie le code d'invitation, ou montre le QR à scanner avec l'appareil photo du téléphone." },
+      { n: "3", title: "Les autres rejoignent gratuitement", body: "Rejoindre un groupe existant est gratuit, sans Pro." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Périmé, bientôt périmé, frais — trié par urgence." },
       { src: "assets/shot-scan.jpg", caption: "Scan du code-barres et de la date, directement avec l'appareil photo." },
@@ -492,10 +555,10 @@ const S = {
     ]
   },
   es: {
-    navFeatures: "Funciones", navHow: "Cómo funciona", navPro: "Pro", navStory: "La historia",
+    navFeatures: "Funciones", navShared: "Nevera compartida", navHow: "Cómo funciona", navPro: "Pro", navStory: "La historia",
     heroBadge: "Disponible en iOS y Android",
-    heroTitle: "Se acabó tirar comida por olvidarte.",
-    heroBody: "FridgeUp! controla las fechas de caducidad y te avisa antes de que los alimentos se estropeen. Añade productos escaneando el código de barras o fotografiando la fecha.",
+    heroTitle: "Controla las fechas de caducidad. Desperdicia menos comida.",
+    heroBody: "FridgeUp! controla las fechas de caducidad de tu nevera, tu congelador y tu despensa. Escanea el código de barras, fotografía la fecha de caducidad y recibe un aviso antes de que los alimentos se estropeen.",
     cta: "Descargar en el App Store", ctaNote: "Descarga gratuita", gplay: "Descargar en Google Play",
     ipadTag: "Gratis", ipadTitle: "Optimizada también para iPad", ipadBody: "La misma app en iPhone y iPad, con tus listas sincronizadas por iCloud.",
     featTitle: "Todo lo de tu nevera, con fecha.",
@@ -503,7 +566,7 @@ const S = {
     howTitle: "Tres pasos, unos pocos segundos.",
     screensTitle: "Un vistazo a la app",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "compra única, sin suscripción",
-    proBody: "La app gratuita ya hace lo importante. Pro añade listas separadas y algunos extras para hacerla tuya.",
+    proBody: "La app gratuita ya hace lo importante. Pro añade listas separadas, te permite crear una Nevera compartida y suma algunos extras para hacerla tuya. Unirse a un grupo existente sigue siendo gratis para todos.",
     revTitle: "Lo que dice la gente", revNote: "Reseñas del App Store, en el idioma original",
     storyTag: "La historia", storyTitle: "Una persona, una nevera llena de alimentos caducados",
     storyBody: "Me llamo Carmelo. FridgeUp! nació de una nevera llena de comida olvidada y caducada — otra vez había tirado comida por no darme cuenta a tiempo. No soy programador de profesión: aprendí Swift escribiendo esta app en mi tiempo libre, con la ayuda de la IA. Sin equipo, sin empresa: solo yo, queriendo resolver un problema propio.",
@@ -529,7 +592,16 @@ const S = {
       { n: "2", title: "Indica dónde está", body: "Nevera, congelador o despensa." },
       { n: "3", title: "Recibe el aviso a tiempo", body: "Una notificación antes de que caduque, no después." }
     ],
-    proItems: ["Listas separadas: nevera, congelador, despensa", "Nevera compartida: crea un grupo, la misma lista para todos", "Widget con las fechas de caducidad en la pantalla de inicio", "5 temas exclusivos", "5 iconos alternativos de la app"],
+    proItems: ["Listas separadas: nevera, congelador, despensa", "Nevera compartida: crea un grupo e invita a los demás con un código o un QR (unirse es gratis)", "Widget con las fechas de caducidad en la pantalla de inicio", "5 temas exclusivos", "5 iconos alternativos de la app"],
+    sharedTag: "Nevera compartida", sharedTitle: "Comparte tu nevera: una sola lista para toda la casa.",
+    sharedBody: "Familia o compañeros de piso: crea un grupo y todos sus miembros comparten la misma lista de alimentos.",
+    sharedCreate: "Crear un grupo: Pro", sharedJoin: "Unirse a un grupo: gratis",
+    sharedAlt: "Nevera compartida en FridgeUp!: miembros del grupo, código de invitación y QR",
+    sharedSteps: [
+      { n: "1", title: "Crea un grupo", body: "Abre la función Nevera compartida en la app y crea un grupo. Necesitas FridgeUp! Pro." },
+      { n: "2", title: "Invita con un código o un QR", body: "Envía el código de invitación o muestra el QR para que los demás lo escaneen con la cámara del móvil." },
+      { n: "3", title: "Los demás se unen gratis", body: "Unirse a un grupo ya existente es gratis, sin Pro." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Caducado, por caducar, fresco — ordenado por urgencia." },
       { src: "assets/shot-scan.jpg", caption: "Escaneo del código de barras y la fecha, directamente con la cámara." },
@@ -540,10 +612,10 @@ const S = {
     ]
   },
   pt: {
-    navFeatures: "Funcionalidades", navHow: "Como funciona", navPro: "Pro", navStory: "A história",
+    navFeatures: "Funcionalidades", navShared: "Frigorífico partilhado", navHow: "Como funciona", navPro: "Pro", navStory: "A história",
     heroBadge: "Disponível no iOS e Android",
-    heroTitle: "Chega de deitar comida fora por esquecimento.",
-    heroBody: "O FridgeUp! acompanha as datas de validade e avisa-te antes de os alimentos se estragarem. Adiciona produtos lendo o código de barras ou fotografando a data.",
+    heroTitle: "Controla as datas de validade. Desperdiça menos comida.",
+    heroBody: "O FridgeUp! controla as datas de validade do frigorífico, do congelador e da despensa. Lê o código de barras, fotografa a data de validade e recebe um lembrete antes de os alimentos se estragarem.",
     cta: "Descarregar na App Store", ctaNote: "Descarga gratuita", gplay: "Obter no Google Play",
     ipadTag: "Grátis", ipadTitle: "Otimizada também para iPad", ipadBody: "A mesma app no iPhone e no iPad, com as tuas listas sincronizadas via iCloud.",
     featTitle: "Tudo o que está no teu frigorífico, com data.",
@@ -551,7 +623,7 @@ const S = {
     howTitle: "Três passos, poucos segundos.",
     screensTitle: "Uma espreitadela à app",
     proTag: "Pro", proTitle: "FridgeUp! Pro", proOnce: "compra única, sem subscrição",
-    proBody: "A app gratuita já faz o essencial. O Pro acrescenta listas separadas e alguns extras para a tornares tua.",
+    proBody: "A app gratuita já faz o essencial. O Pro acrescenta listas separadas, permite-te criar um Frigorífico partilhado e junta alguns extras para a tornares tua. Entrar num grupo existente continua a ser grátis para todos.",
     revTitle: "O que dizem os utilizadores", revNote: "Avaliações da App Store, no idioma original",
     storyTag: "A história", storyTitle: "Uma pessoa, um frigorífico cheio de alimentos fora de prazo",
     storyBody: "Chamo-me Carmelo. O FridgeUp! nasceu de um frigorífico cheio de comida esquecida e fora de prazo — mais uma vez tinha deitado comida fora por não me ter apercebido a tempo. Não sou programador de profissão: aprendi Swift a escrever esta app nos meus tempos livres, com a ajuda da IA. Sem equipa, sem empresa: só eu, a querer resolver um problema meu.",
@@ -577,7 +649,16 @@ const S = {
       { n: "2", title: "Diz onde está", body: "Frigorífico, congelador ou despensa." },
       { n: "3", title: "Recebe o aviso a tempo", body: "Uma notificação antes de expirar, não depois." }
     ],
-    proItems: ["Listas separadas: frigorífico, congelador, despensa", "Frigorífico partilhado: cria um grupo, a mesma lista para todos", "Widget com as datas de validade no ecrã principal", "5 temas exclusivos", "5 ícones alternativos da app"],
+    proItems: ["Listas separadas: frigorífico, congelador, despensa", "Frigorífico partilhado: cria um grupo e convida os outros com um código ou um QR (entrar é grátis)", "Widget com as datas de validade no ecrã principal", "5 temas exclusivos", "5 ícones alternativos da app"],
+    sharedTag: "Frigorífico partilhado", sharedTitle: "Partilha o teu frigorífico: uma só lista para toda a casa.",
+    sharedBody: "Família ou colegas de casa: cria um grupo e todos os membros partilham a mesma lista de alimentos.",
+    sharedCreate: "Criar um grupo: Pro", sharedJoin: "Entrar num grupo: grátis",
+    sharedAlt: "Frigorífico partilhado no FridgeUp!: membros do grupo, código de convite e QR",
+    sharedSteps: [
+      { n: "1", title: "Cria um grupo", body: "Abre a funcionalidade Frigorífico partilhado na app e cria um grupo. É preciso o FridgeUp! Pro." },
+      { n: "2", title: "Convida com um código ou um QR", body: "Envia o código de convite ou mostra o QR para os outros o lerem com a câmara do telemóvel." },
+      { n: "3", title: "Os outros entram grátis", body: "Entrar num grupo já existente é grátis, sem Pro." }
+    ],
     screens: [
       { src: "assets/shot-expiry.jpg", caption: "Fora de prazo, a expirar, fresco — ordenado por urgência." },
       { src: "assets/shot-scan.jpg", caption: "Leitura do código de barras e da data, diretamente com a câmara." },
@@ -698,6 +779,7 @@ class Component extends DCLogic {
       features: (this.props.showProFeatures === false) ? t.features.filter(f => f.tag !== "Pro") : t.features,
       steps: t.steps.map((s, i) => Object.assign({}, s, { indent: this.state.narrow ? "0px" : (["0px", "clamp(16px, 5vw, 72px)", "clamp(32px, 10vw, 144px)"][i] || "0px") })),
       proItems: t.proItems,
+      sharedSteps: t.sharedSteps,
       cap1: t.screens[0].caption,
       cap2: t.screens[1].caption,
       cap3: t.screens[2].caption,
