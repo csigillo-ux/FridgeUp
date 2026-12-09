@@ -27,34 +27,42 @@ const APPLE_APP_ID = "6779924343";
 const OG_LOCALE = { en: "en_GB", it: "it_IT", de: "de_DE", fr: "fr_FR", es: "es_ES", pt: "pt_PT" };
 
 // ---------- per-language SEO text (home page) ----------
-// English title and description are the ones already used on the live site.
-// The other languages are translations of them: please have a native speaker read them.
+// Titles and descriptions lead with the search terms people use for this kind
+// of app (food expiry tracker, scadenze alimentari, Ablaufdaten, dates de
+// péremption, fechas de caducidad, datas de validade). og:title / og:description
+// fall back to title / description when not set. Non-English texts were written
+// for each language, not translated word for word: please have a native speaker read them.
 const HOME_SEO = {
   en: {
-    title: "FridgeUp! — Track expiry dates, waste less food",
-    description: "FridgeUp! keeps track of expiry dates and warns you before food goes bad. Scan a barcode or photograph the date. Free on iOS and Android.",
-    ogTitle: "FridgeUp! — No more food thrown away because you forgot",
-    ogDescription: "Expiry dates tracked, notifications in time. Free on iOS and Android."
+    title: "FridgeUp! — Food expiry tracker with expiry date reminders",
+    description: "Food expiry tracker for your fridge, freezer and pantry: scan a barcode, photograph the expiry date, get reminders and cut food waste. Free on iOS and Android.",
+    ogTitle: "FridgeUp! — Track food expiry dates. Waste less food.",
+    ogDescription: "FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad."
   },
   it: {
-    title: "FridgeUp! — Controlla le scadenze, butta via meno cibo",
-    description: "FridgeUp! tiene traccia delle scadenze alimentari e ti avvisa prima che il cibo vada a male. Scansiona il codice a barre o fotografa la data. Gratis su iOS e Android."
+    title: "FridgeUp! — App per le scadenze alimentari, con promemoria",
+    description: "Controlla le scadenze alimentari di frigo, freezer e dispensa: scansiona il codice a barre, fotografa la data e ricevi un promemoria. Meno spreco, gratis su iOS e Android.",
+    ogTitle: "FridgeUp! — Controlla le scadenze alimentari. Spreca meno cibo."
   },
   de: {
-    title: "FridgeUp! — Ablaufdaten im Blick, weniger im Müll",
-    description: "FridgeUp! behält Ablaufdaten im Blick und warnt dich, bevor Lebensmittel schlecht werden. Barcode scannen oder Datum fotografieren. Kostenlos für iOS und Android."
+    title: "FridgeUp! — Lebensmittel-Ablaufdaten im Blick, mit Erinnerung",
+    description: "Ablaufdaten von Lebensmitteln in Kühlschrank, Gefrierfach und Vorrat im Blick: Barcode scannen, Datum fotografieren, rechtzeitig erinnert werden. Gratis für iOS und Android.",
+    ogTitle: "FridgeUp! — Ablaufdaten im Blick behalten. Weniger Lebensmittel wegwerfen."
   },
   fr: {
-    title: "FridgeUp! — Suis les dates de péremption, gaspille moins",
-    description: "FridgeUp! suit les dates de péremption et te prévient avant que les aliments ne se gâtent. Scanne le code-barres ou photographie la date. Gratuit sur iOS et Android."
+    title: "FridgeUp! — Suivi des dates de péremption, avec rappels",
+    description: "Suis les dates de péremption du frigo, du congélateur et du garde-manger : scanne le code-barres, photographie la date, reçois un rappel. Gratuit sur iOS et Android.",
+    ogTitle: "FridgeUp! — Suis les dates de péremption. Gaspille moins de nourriture."
   },
   es: {
-    title: "FridgeUp! — Controla las caducidades, desperdicia menos",
-    description: "FridgeUp! controla las fechas de caducidad y te avisa antes de que los alimentos se estropeen. Escanea el código de barras o fotografía la fecha. Gratis en iOS y Android."
+    title: "FridgeUp! — Controla las fechas de caducidad con avisos",
+    description: "Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android.",
+    ogTitle: "FridgeUp! — Controla las fechas de caducidad. Desperdicia menos comida."
   },
   pt: {
-    title: "FridgeUp! — Controla as validades, desperdiça menos",
-    description: "O FridgeUp! acompanha as datas de validade e avisa-te antes de os alimentos se estragarem. Lê o código de barras ou fotografa a data. Grátis no iOS e Android."
+    title: "FridgeUp! — Controla as datas de validade, com lembretes",
+    description: "Controla as datas de validade do frigorífico, congelador e despensa: lê o código de barras, fotografa a data e recebe um lembrete. Grátis no iOS e Android.",
+    ogTitle: "FridgeUp! — Controla as datas de validade. Desperdiça menos comida."
   }
 };
 
@@ -298,7 +306,7 @@ for (const lang of LANGS) {
     });
     const scope = {
       lang, t, reviews, trust: t.trust, features: t.features,
-      steps: t.steps, proItems: t.proItems,
+      steps: t.steps, proItems: t.proItems, sharedSteps: t.sharedSteps,
       cap1: t.screens[0].caption, cap2: t.screens[1].caption, cap3: t.screens[2].caption,
       cap4: t.screens[3].caption, cap5: t.screens[4].caption, cap6: t.screens[5].caption,
       badgeApple: `/assets/appstore-${lang}.svg`,
