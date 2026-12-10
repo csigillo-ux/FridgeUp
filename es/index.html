@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FridgeUp! — Controla las fechas de caducidad con avisos</title>
-<meta name="description" content="Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android." />
+<title>FridgeUp! — Fechas de caducidad, avisos y lista de la compra</title>
+<meta name="description" content="Controla las fechas de caducidad de nevera, congelador y despensa: escanea código y fecha, recibe un aviso y lleva tu lista de la compra. Gratis en iOS y Android." />
 <link rel="canonical" href="https://fridgeup.app/es/" />
 <link rel="alternate" hreflang="en" href="https://fridgeup.app/" />
 <link rel="alternate" hreflang="it" href="https://fridgeup.app/it/" />
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FridgeUp!" />
 <meta property="og:title" content="FridgeUp! — Controla las fechas de caducidad. Desperdicia menos comida." />
-<meta property="og:description" content="Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android." />
+<meta property="og:description" content="Controla las fechas de caducidad de nevera, congelador y despensa: escanea código y fecha, recibe un aviso y lleva tu lista de la compra. Gratis en iOS y Android." />
 <meta property="og:image" content="https://fridgeup.app/assets/og-image.jpg" />
 <meta property="og:url" content="https://fridgeup.app/es/" />
 <meta property="og:locale" content="es_ES" />
@@ -64,7 +64,20 @@ html { scroll-behavior: smooth; }
   "name": "FridgeUp!",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "iOS, Android",
-  "description": "Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android.",
+  "softwareVersion": "1.4.0",
+  "description": "Controla las fechas de caducidad de nevera, congelador y despensa: escanea código y fecha, recibe un aviso y lleva tu lista de la compra. Gratis en iOS y Android.",
+  "featureList": [
+    "Lista de la compra",
+    "Escanear en la tienda",
+    "Lista de la compra automática",
+    "¿Caducado? De vuelta a la lista",
+    "Escaneo de código de barras y fecha",
+    "Notificaciones a tu manera",
+    "Caducado, por caducar, fresco",
+    "Sincronización iCloud (iOS), gratis para todos",
+    "Nevera, congelador, despensa",
+    "Widget, temas, iconos"
+  ],
   "inLanguage": "es",
   "url": "https://fridgeup.app/es/",
   "image": "https://fridgeup.app/assets/icon.jpg",
@@ -94,6 +107,7 @@ html { scroll-behavior: smooth; }
     </a>
     <div style="display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; font-size: 15px; font-weight: 500;">
       <a href="#features">Funciones</a>
+      <a href="#shopping">Lista de la compra</a>
       <a href="#shared">Nevera compartida</a>
       <a href="#how">Cómo funciona</a>
       <a href="#pro">Pro</a>
@@ -111,10 +125,10 @@ html { scroll-behavior: smooth; }
 
   <div id="top" style="padding: clamp(56px, 9vw, 104px) clamp(20px, 5vw, 48px) 64px; overflow: hidden; overflow-x: clip; overflow-y: visible;">
     <div style="max-width: 900px; margin: 0 auto; text-align: center;">
-      <div style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; color: #3a3f6b; margin-bottom: clamp(30px, 3.8vw, 48px);">
+      <a href="#shopping" style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; color: #3a3f6b; margin-bottom: clamp(30px, 3.8vw, 48px);">
         <span style="width: 6px; height: 6px; border-radius: 50%; background: #2f9e57;"></span>
-        <span>Disponible en iOS y Android</span>
-      </div>
+        <span>Novedad en 1.4: lista de la compra · iOS y Android</span>
+      </a>
       <h1 style="margin: 0 0 clamp(28px, 3.2vw, 42px); font-size: clamp(38px, 6.2vw, 74px); line-height: 0.99; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance;">Controla las fechas de caducidad. Desperdicia menos comida.</h1>
       <p style="margin: 0 auto clamp(44px, 5.2vw, 68px); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; max-width: 33em; color: #4a4f7a; text-wrap: pretty;">FridgeUp! controla las fechas de caducidad de tu nevera, tu congelador y tu despensa. Escanea el código de barras, fotografía la fecha de caducidad y recibe un aviso antes de que los alimentos se estropeen.</p>
       <div class="hero-cta">
@@ -235,6 +249,55 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 
+  <div id="shopping" style="max-width: 1180px; margin: clamp(90px, 12vw, 150px) auto 0; padding: 0 clamp(20px, 5vw, 48px);">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Novedad de la versión 1.4</span>
+    <h2 style="margin: 12px 0 14px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; max-width: 22em;">Una lista de la compra que conoce tu nevera.</h2>
+    <p style="margin: 0 0 clamp(36px, 5vw, 54px); font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 34em; text-wrap: pretty;">Apunta lo que necesitas, escanea lo que compras y deja que lo que se acaba vuelva a la lista. La lista de la compra es gratis para todos; llenarla automáticamente forma parte de Pro.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: stretch;">
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">🛒</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Gratis</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Lista de la compra</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Escribe lo que hay que comprar: FridgeUp! lo ordena por secciones del supermercado y te avisa si algo ya está en la lista. Marca los productos mientras haces la compra.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">📷</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Gratis</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Escanear en la tienda</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">En el súper, escanea los productos directamente desde la lista de la compra: pasan enseguida a los alimentos de casa, así tu nevera está al día antes de que vuelvas.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">✨</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Pro</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Lista de la compra automática</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Marca los productos como consumidos: lo que terminas tres veces en 30 días vuelve solo a la lista, igual que un paquete múltiple que llega a su última unidad.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">🗑️</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Gratis</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">¿Caducado? De vuelta a la lista</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Cuando eliminas un producto caducado, FridgeUp! te pregunta si quieres añadirlo a la lista de la compra. Con «Eliminar todos los caducados» puedes hacerlo con todos a la vez.</p>
+        </div>
+      
+    </div>
+    <div style="margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 15.5px; line-height: 1.5;">
+      <span style="color: #4a4f7a;">Disponible a partir de la versión 1.4, en iOS y Android.</span>
+      <a href="/es/support/#whats-new" style="font-weight: 600;">¿Preguntas sobre la lista de la compra? Lee las preguntas frecuentes →</a>
+    </div>
+  </div>
+
   <div id="shared" style="max-width: 1180px; margin: clamp(90px, 12vw, 150px) auto 0; padding: 0 clamp(20px, 5vw, 48px);">
     <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 28px; padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(30px, 5vw, 64px); align-items: center;">
       <div>
@@ -345,7 +408,7 @@ html { scroll-behavior: smooth; }
       <div>
         <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Pro</span>
         <h2 style="margin: 12px 0 16px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700;">FridgeUp! Pro</h2>
-        <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 30em; text-wrap: pretty;">La app gratuita ya hace lo importante. Pro añade listas separadas, te permite crear una Nevera compartida y suma algunos extras para hacerla tuya. Unirse a un grupo existente sigue siendo gratis para todos.</p>
+        <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 30em; text-wrap: pretty;">La app gratuita ya hace lo importante. Pro añade listas separadas, te permite crear una Nevera compartida, llena tu lista de la compra automáticamente y suma algunos extras para hacerla tuya. Unirse a un grupo existente sigue siendo gratis para todos.</p>
         <ul style="margin: 0 0 30px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px;">
           
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
@@ -356,6 +419,11 @@ html { scroll-behavior: smooth; }
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
               <span style="color: #2f9e57; font-weight: 700; line-height: 1.35;">✓</span>
               <span>Nevera compartida: crea un grupo e invita a los demás con un código o un QR (unirse es gratis)</span>
+            </li>
+          
+            <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
+              <span style="color: #2f9e57; font-weight: 700; line-height: 1.35;">✓</span>
+              <span>Lista de la compra automática: lo que consumes a menudo vuelve solo a la lista</span>
             </li>
           
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">

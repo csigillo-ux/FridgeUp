@@ -32,39 +32,48 @@ const OG_LOCALE = { en: "en_GB", it: "it_IT", de: "de_DE", fr: "fr_FR", es: "es_
 // péremption, fechas de caducidad, datas de validade). og:title / og:description
 // fall back to title / description when not set. Non-English texts were written
 // for each language, not translated word for word: please have a native speaker read them.
+//
+// Version 1.4 (shopping list): titles and descriptions also name the shopping
+// list, with the word each language uses in the app (Lista della spesa,
+// Einkaufsliste, Liste de courses, Lista de la compra, Lista de compras).
 const HOME_SEO = {
   en: {
-    title: "FridgeUp! — Food expiry tracker with expiry date reminders",
-    description: "Food expiry tracker for your fridge, freezer and pantry: scan a barcode, photograph the expiry date, get reminders and cut food waste. Free on iOS and Android.",
+    title: "FridgeUp! — Food expiry tracker, reminders and shopping list",
+    description: "Food expiry tracker for your fridge, freezer and pantry: scan barcodes and dates, get reminders and keep a shopping list. Free on iOS and Android.",
     ogTitle: "FridgeUp! — Track food expiry dates. Waste less food.",
-    ogDescription: "FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad."
+    ogDescription: "FridgeUp! is a food expiry tracker for your fridge, freezer and pantry, now with a shopping list. Scan a barcode, photograph the expiry date and get reminders before food goes bad."
   },
   it: {
-    title: "FridgeUp! — App per le scadenze alimentari, con promemoria",
-    description: "Controlla le scadenze alimentari di frigo, freezer e dispensa: scansiona il codice a barre, fotografa la data e ricevi un promemoria. Meno spreco, gratis su iOS e Android.",
+    title: "FridgeUp! — Scadenze alimentari, promemoria e lista della spesa",
+    description: "Controlla le scadenze alimentari di frigo, freezer e dispensa: scansiona codice e data, ricevi un promemoria e tieni la lista della spesa. Gratis su iOS e Android.",
     ogTitle: "FridgeUp! — Controlla le scadenze alimentari. Spreca meno cibo."
   },
   de: {
-    title: "FridgeUp! — Lebensmittel-Ablaufdaten im Blick, mit Erinnerung",
-    description: "Ablaufdaten von Lebensmitteln in Kühlschrank, Gefrierfach und Vorrat im Blick: Barcode scannen, Datum fotografieren, rechtzeitig erinnert werden. Gratis für iOS und Android.",
+    title: "FridgeUp! — Ablaufdaten, Erinnerungen und Einkaufsliste",
+    description: "Ablaufdaten in Kühlschrank, Gefrierfach und Vorrat im Blick: Barcode und Datum scannen, rechtzeitig erinnert werden, Einkaufsliste führen. Gratis für iOS und Android.",
     ogTitle: "FridgeUp! — Ablaufdaten im Blick behalten. Weniger Lebensmittel wegwerfen."
   },
   fr: {
-    title: "FridgeUp! — Suivi des dates de péremption, avec rappels",
-    description: "Suis les dates de péremption du frigo, du congélateur et du garde-manger : scanne le code-barres, photographie la date, reçois un rappel. Gratuit sur iOS et Android.",
+    title: "FridgeUp! — Dates de péremption, rappels et liste de courses",
+    description: "Suis les dates de péremption du frigo, congélateur et garde-manger : scanne code-barres et date, reçois un rappel, tiens ta liste de courses. Gratuit sur iOS et Android.",
     ogTitle: "FridgeUp! — Suis les dates de péremption. Gaspille moins de nourriture."
   },
   es: {
-    title: "FridgeUp! — Controla las fechas de caducidad con avisos",
-    description: "Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android.",
+    title: "FridgeUp! — Fechas de caducidad, avisos y lista de la compra",
+    description: "Controla las fechas de caducidad de nevera, congelador y despensa: escanea código y fecha, recibe un aviso y lleva tu lista de la compra. Gratis en iOS y Android.",
     ogTitle: "FridgeUp! — Controla las fechas de caducidad. Desperdicia menos comida."
   },
   pt: {
-    title: "FridgeUp! — Controla as datas de validade, com lembretes",
-    description: "Controla as datas de validade do frigorífico, congelador e despensa: lê o código de barras, fotografa a data e recebe um lembrete. Grátis no iOS e Android.",
+    title: "FridgeUp! — Datas de validade, lembretes e lista de compras",
+    description: "Controla as datas de validade do frigorífico, congelador e despensa: lê o código e a data, recebe um lembrete e tem a tua lista de compras. Grátis no iOS e Android.",
     ogTitle: "FridgeUp! — Controla as datas de validade. Desperdiça menos comida."
   }
 };
+
+// App version the pages describe, for the structured data (softwareVersion).
+// Both apps declare 1.4.0 on their release/1.4 branches (iOS MARKETING_VERSION,
+// Android versionName). Update it together with the site text at each release.
+const APP_VERSION = "1.4.0";
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -201,7 +210,7 @@ function prepareTemplate(tpl, kind, lang) {
   t = t.replace(/\s+hint-placeholder-[a-z]+="[^"]*"/g, "");
   // paths: pages live in subfolders, so use absolute paths
   t = t.replace(/(src|href)="assets\//g, '$1="/assets/');
-  t = t.replace(/href="supporto\.html"/g, `href="${supportPath(lang)}"`);
+  t = t.replace(/href="supporto\.html(#[\w-]+)?"/g, (_, hash) => `href="${supportPath(lang)}${hash || ""}"`);
   t = t.replace(/href="index\.html"/g, `href="${homePath(lang)}"`);
   // hero screenshots had English-only alt text: use the translated captions
   t = t.replace('alt="Scan barcodes and dates"', 'alt="{{ cap2 }}"');
@@ -216,7 +225,7 @@ function alternates(pathFn) {
   return links.join("\n");
 }
 
-function jsonLd(lang, description) {
+function jsonLd(lang, description, featureList) {
   return JSON.stringify(
     {
       "@context": "https://schema.org",
@@ -224,7 +233,9 @@ function jsonLd(lang, description) {
       name: "FridgeUp!",
       applicationCategory: "LifestyleApplication",
       operatingSystem: "iOS, Android",
+      softwareVersion: APP_VERSION,
       description,
+      featureList,
       inLanguage: lang,
       url: SITE + homePath(lang),
       image: `${SITE}/assets/icon.jpg`,
@@ -234,6 +245,25 @@ function jsonLd(lang, description) {
       ],
       author: { "@type": "Person", name: "Carmelo Sigilló" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "CHF" }
+    },
+    null,
+    2
+  );
+}
+
+// FAQPage for the support pages: the same questions and answers that are
+// visible on the page, nothing more.
+function faqLd(lang, items) {
+  return JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: lang,
+      mainEntity: items.map((q) => ({
+        "@type": "Question",
+        name: q.q,
+        acceptedAnswer: { "@type": "Answer", text: q.a }
+      }))
     },
     null,
     2
@@ -306,7 +336,7 @@ for (const lang of LANGS) {
     });
     const scope = {
       lang, t, reviews, trust: t.trust, features: t.features,
-      steps: t.steps, proItems: t.proItems, sharedSteps: t.sharedSteps,
+      steps: t.steps, proItems: t.proItems, sharedSteps: t.sharedSteps, newItems: t.newItems,
       cap1: t.screens[0].caption, cap2: t.screens[1].caption, cap3: t.screens[2].caption,
       cap4: t.screens[3].caption, cap5: t.screens[4].caption, cap6: t.screens[5].caption,
       badgeApple: `/assets/appstore-${lang}.svg`,
@@ -318,14 +348,15 @@ for (const lang of LANGS) {
       title: seo.title, description: seo.description,
       ogTitle: seo.ogTitle || seo.title, ogDescription: seo.ogDescription || seo.description,
       canonicalPath: homePath(lang), altFn: homePath,
-      css: home.css, body, ld: jsonLd(lang, seo.description)
+      css: home.css, body,
+      ld: jsonLd(lang, seo.description, [...t.newItems, ...t.features].map((f) => f.title))
     });
     write(lang === "en" ? "index.html" : `${lang}/index.html`, html);
   }
   // support
   {
     const t = support.S[lang];
-    const scope = { lang, t, faq: t.faq };
+    const scope = { lang, t, faq: t.faq, faqNew: t.faqNew };
     const body = render(prepareTemplate(support.template, "support", lang), scope);
     const title = `FridgeUp! — ${t.title}`;
     const description = lang === "en"
@@ -333,7 +364,8 @@ for (const lang of LANGS) {
       : t.intro;
     const html = page({
       lang, kind: "support", title, description, ogTitle: title, ogDescription: description,
-      canonicalPath: supportPath(lang), altFn: supportPath, css: support.css, body
+      canonicalPath: supportPath(lang), altFn: supportPath, css: support.css, body,
+      ld: faqLd(lang, [...t.faq, ...t.faqNew])
     });
     write(lang === "en" ? "support/index.html" : `${lang}/support/index.html`, html);
   }

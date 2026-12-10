@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FridgeUp! — Food expiry tracker with expiry date reminders</title>
-<meta name="description" content="Food expiry tracker for your fridge, freezer and pantry: scan a barcode, photograph the expiry date, get reminders and cut food waste. Free on iOS and Android." />
+<title>FridgeUp! — Food expiry tracker, reminders and shopping list</title>
+<meta name="description" content="Food expiry tracker for your fridge, freezer and pantry: scan barcodes and dates, get reminders and keep a shopping list. Free on iOS and Android." />
 <link rel="canonical" href="https://fridgeup.app/" />
 <link rel="alternate" hreflang="en" href="https://fridgeup.app/" />
 <link rel="alternate" hreflang="it" href="https://fridgeup.app/it/" />
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FridgeUp!" />
 <meta property="og:title" content="FridgeUp! — Track food expiry dates. Waste less food." />
-<meta property="og:description" content="FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad." />
+<meta property="og:description" content="FridgeUp! is a food expiry tracker for your fridge, freezer and pantry, now with a shopping list. Scan a barcode, photograph the expiry date and get reminders before food goes bad." />
 <meta property="og:image" content="https://fridgeup.app/assets/og-image.jpg" />
 <meta property="og:url" content="https://fridgeup.app/" />
 <meta property="og:locale" content="en_GB" />
@@ -64,7 +64,20 @@ html { scroll-behavior: smooth; }
   "name": "FridgeUp!",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "iOS, Android",
-  "description": "Food expiry tracker for your fridge, freezer and pantry: scan a barcode, photograph the expiry date, get reminders and cut food waste. Free on iOS and Android.",
+  "softwareVersion": "1.4.0",
+  "description": "Food expiry tracker for your fridge, freezer and pantry: scan barcodes and dates, get reminders and keep a shopping list. Free on iOS and Android.",
+  "featureList": [
+    "Shopping list",
+    "Scan in the store",
+    "Automatic shopping list",
+    "Expired? Back on the list",
+    "Barcode and date scanning",
+    "Notifications you set yourself",
+    "Expired, expiring, fresh",
+    "iCloud sync (iOS), free for everyone",
+    "Fridge, Freezer, Pantry",
+    "Widget, themes, icons"
+  ],
   "inLanguage": "en",
   "url": "https://fridgeup.app/",
   "image": "https://fridgeup.app/assets/icon.jpg",
@@ -94,6 +107,7 @@ html { scroll-behavior: smooth; }
     </a>
     <div style="display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; font-size: 15px; font-weight: 500;">
       <a href="#features">Features</a>
+      <a href="#shopping">Shopping list</a>
       <a href="#shared">Shared fridge</a>
       <a href="#how">How it works</a>
       <a href="#pro">Pro</a>
@@ -111,10 +125,10 @@ html { scroll-behavior: smooth; }
 
   <div id="top" style="padding: clamp(56px, 9vw, 104px) clamp(20px, 5vw, 48px) 64px; overflow: hidden; overflow-x: clip; overflow-y: visible;">
     <div style="max-width: 900px; margin: 0 auto; text-align: center;">
-      <div style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; color: #3a3f6b; margin-bottom: clamp(30px, 3.8vw, 48px);">
+      <a href="#shopping" style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; color: #3a3f6b; margin-bottom: clamp(30px, 3.8vw, 48px);">
         <span style="width: 6px; height: 6px; border-radius: 50%; background: #2f9e57;"></span>
-        <span>Out now on iOS and Android</span>
-      </div>
+        <span>New in 1.4: shopping list · iOS and Android</span>
+      </a>
       <h1 style="margin: 0 0 clamp(28px, 3.2vw, 42px); font-size: clamp(38px, 6.2vw, 74px); line-height: 0.99; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance;">Track food expiry dates. Waste less food.</h1>
       <p style="margin: 0 auto clamp(44px, 5.2vw, 68px); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; max-width: 33em; color: #4a4f7a; text-wrap: pretty;">FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad.</p>
       <div class="hero-cta">
@@ -235,6 +249,55 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 
+  <div id="shopping" style="max-width: 1180px; margin: clamp(90px, 12vw, 150px) auto 0; padding: 0 clamp(20px, 5vw, 48px);">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">New in version 1.4</span>
+    <h2 style="margin: 12px 0 14px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; max-width: 22em;">A shopping list that knows your fridge.</h2>
+    <p style="margin: 0 0 clamp(36px, 5vw, 54px); font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 34em; text-wrap: pretty;">Write down what you need, scan what you buy, and let what runs out find its way back onto the list. The shopping list is free for everyone; filling it automatically is part of Pro.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: stretch;">
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">🛒</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Free</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Shopping list</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Type what you need to buy: FridgeUp! sorts it by supermarket aisle and tells you if something is already on the list. Tick items off as you shop.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">📷</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Free</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Scan in the store</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Scan products at the supermarket straight from the shopping list: they go into your food at home right away, so your fridge is up to date before you're back.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">✨</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Pro</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Automatic shopping list</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">Mark products as consumed: what you finish three times in 30 days goes back on the list by itself, and so does a multipack down to its last item.</p>
+        </div>
+      
+        <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 20px; padding: 26px 24px 28px;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <span aria-hidden="true" style="font-size: 20px; line-height: 1;">🗑️</span>
+            <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Free</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 19px; letter-spacing: -0.015em; font-weight: 600;">Expired? Back on the list</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #4a4f7a; text-wrap: pretty;">When you delete an expired product, FridgeUp! asks whether to add it to your shopping list. “Delete all expired” can do the same for all of them at once.</p>
+        </div>
+      
+    </div>
+    <div style="margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 15.5px; line-height: 1.5;">
+      <span style="color: #4a4f7a;">Available from version 1.4, on iOS and Android.</span>
+      <a href="/support/#whats-new" style="font-weight: 600;">Questions about the shopping list? Read the FAQ →</a>
+    </div>
+  </div>
+
   <div id="shared" style="max-width: 1180px; margin: clamp(90px, 12vw, 150px) auto 0; padding: 0 clamp(20px, 5vw, 48px);">
     <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 28px; padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(30px, 5vw, 64px); align-items: center;">
       <div>
@@ -345,7 +408,7 @@ html { scroll-behavior: smooth; }
       <div>
         <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #6f56a0;">Pro</span>
         <h2 style="margin: 12px 0 16px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700;">FridgeUp! Pro</h2>
-        <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 30em; text-wrap: pretty;">The free app already does the important part. Pro adds separate lists, lets you create a Shared fridge and brings a few things that make the app yours. Joining an existing group stays free for everyone.</p>
+        <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: #4a4f7a; max-width: 30em; text-wrap: pretty;">The free app already does the important part. Pro adds separate lists, lets you create a Shared fridge, fills your shopping list automatically and brings a few things that make the app yours. Joining an existing group stays free for everyone.</p>
         <ul style="margin: 0 0 30px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px;">
           
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
@@ -356,6 +419,11 @@ html { scroll-behavior: smooth; }
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
               <span style="color: #2f9e57; font-weight: 700; line-height: 1.35;">✓</span>
               <span>Shared fridge: create a group and invite others with a code or QR code (joining is free)</span>
+            </li>
+          
+            <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">
+              <span style="color: #2f9e57; font-weight: 700; line-height: 1.35;">✓</span>
+              <span>Automatic shopping list: what you use up often goes back on the list by itself</span>
             </li>
           
             <li style="display: flex; align-items: flex-start; gap: 11px; font-size: 16.5px; line-height: 1.45;">

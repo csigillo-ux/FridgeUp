@@ -51,6 +51,18 @@ a:hover { color: #1e2140; }
       </sc-for>
     </div>
 
+    <div id="whats-new" style="margin: clamp(48px, 6vw, 72px) 0 0;">
+      <h2 style="margin: 0 0 18px; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700;">{{ t.faqNewTitle }}</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ faqNew }}" as="q" hint-placeholder-count="7">
+          <div style="background: #fff; border: 1px solid #e7e5f0; border-radius: 18px; padding: 24px 24px 26px;">
+            <h3 style="margin: 0 0 9px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600;">{{ q.q }}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4a4f7a; text-wrap: pretty;">{{ q.a }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
     <div style="margin: clamp(48px, 6vw, 72px) 0 0; background: linear-gradient(160deg, #b9cdec 0%, #c6cdf0 45%, #ddc9ec 100%); border-radius: 24px; padding: clamp(30px, 4vw, 46px);">
       <h2 style="margin: 0 0 10px; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.025em; font-weight: 700;">{{ t.contactTitle }}</h2>
       <p style="margin: 0 0 24px; font-size: 16.5px; line-height: 1.5; color: #3a3f6b; max-width: 34em;">{{ t.contactBody }}</p>
@@ -86,6 +98,16 @@ const S = {
       { q: "Can I move a product between lists?", a: "Yes. Tap the product, then pick Fridge, Freezer or Pantry under \u201cMove to\u201d and save. Separate lists are a Pro feature." },
       { q: "Is there an Android version?", a: "Yes, FridgeUp! is on Google Play. If something doesn't work on Android, write to fridgeup.android@gmail.com." },
       { q: "Does barcode scanning work without internet?", a: "Partly. The first time you scan a new barcode, FridgeUp! looks up the product name online. After that it remembers the name on your phone and recognises the same barcode even without a connection. If a product isn't found, type the name once and it's remembered too. On iOS these names sync between your devices through iCloud; on Android they stay on the device." }
+    ],
+    faqNewTitle: "New in version 1.4",
+    faqNew: [
+      { q: "How does the shopping list work?", a: "The shopping list is free for everyone. Open it with the cart on the main screen, type what you need and FridgeUp! sorts it by aisle. If something is already on the list, the app tells you instead of adding it twice. Tick off what you've picked up: it moves to “In the basket” and disappears by itself a few hours later." },
+      { q: "How do I scan products in the store?", a: "In the shopping list, tap the camera button and scan the product as usual. It goes straight into your food at home, not onto the shopping list. If the date isn't read in the shop, choose “Save and fix the date at home”: the product is marked “Date to check” and, with notifications on, FridgeUp! reminds you later. With no connection, the product is saved as “Product to identify” and its name is looked up again once you're back online. These two options aren't available inside a Shared fridge." },
+      { q: "What is the automatic shopping list?", a: "It's a Pro feature. When you mark a product as consumed, FridgeUp! counts it. If you finish the same product three times within 30 days, it goes back on your shopping list by itself. A multipack down to its last item is added too. Deleting a product before it expires also counts as finished; deleting an expired one doesn't. The shopping list you fill in yourself stays free for everyone." },
+      { q: "I already have Pro. Do I have to pay again for the automatic shopping list?", a: "No. It's included in Pro, which is a one-time purchase. What you use up is recorded even without Pro, so as soon as you unlock Pro, products you finish often can go onto the list straight away." },
+      { q: "What happens when I delete expired food?", a: "FridgeUp! asks whether to add it to your shopping list, unless it's already there (free for everyone). With “Delete all expired” you can choose “Delete and add to the shopping list” to do it for all of them at once. Products marked “Date to check” are never removed by “Delete all expired”, and automatic removal waits at least 14 days before taking them away." },
+      { q: "Is the shopping list shared with my Shared fridge group?", a: "No. In version 1.4 the Shared fridge shares the food list, while each person keeps their own shopping list." },
+      { q: "Can FridgeUp! read the expiry date from the barcode?", a: "Only from some codes. A normal barcode (EAN) doesn't contain the date, so you photograph the date as usual. Some products, often fresh ones, also carry a square 2D code (such as a GS1 DataMatrix) that includes the expiry date: from version 1.4, FridgeUp! reads the product and the date from it in a single scan." }
     ]
   },
   it: {
@@ -103,6 +125,16 @@ const S = {
       { q: "Posso spostare un prodotto tra le liste?", a: "S\u00ec. Tocca il prodotto, scegli Frigo, Freezer o Dispensa sotto \u201cSposta in\u201d e salva. Le liste separate sono una funzione Pro." },
       { q: "Esiste una versione Android?", a: "S\u00ec, FridgeUp! \u00e8 su Google Play. Se qualcosa non funziona su Android, scrivi a fridgeup.android@gmail.com." },
       { q: "Il codice a barre funziona senza internet?", a: "In parte. La prima volta che scansioni un codice nuovo, FridgeUp! cerca il nome del prodotto online. Poi lo ricorda sul tuo telefono e riconosce lo stesso codice anche senza connessione. Se il prodotto non viene trovato, scrivi il nome una volta e viene ricordato anche quello. Su iOS i nomi si sincronizzano tra i tuoi dispositivi con iCloud; su Android restano sul dispositivo." }
+    ],
+    faqNewTitle: "Novità della versione 1.4",
+    faqNew: [
+      { q: "Come funziona la lista della spesa?", a: "La lista della spesa è gratis per tutti. Aprila con il carrello nella schermata principale, scrivi cosa ti serve e FridgeUp! la ordina per reparti. Se un prodotto è già in lista, l'app te lo dice invece di aggiungerlo due volte. Spunta quello che hai preso: passa fra i «Presi» e sparisce da solo qualche ora dopo." },
+      { q: "Come scansiono i prodotti in negozio?", a: "Nella lista della spesa tocca il pulsante della fotocamera e scansiona il prodotto come al solito. Finisce subito fra gli alimenti di casa, non nella lista della spesa. Se in negozio la data non viene letta, scegli «Salva e modifico la data a casa»: il prodotto viene segnato «Data da controllare» e, con le notifiche attive, FridgeUp! te lo ricorda più tardi. Senza connessione il prodotto viene salvato come «Prodotto da riconoscere» e il nome viene cercato di nuovo quando torni online. Queste due possibilità non ci sono dentro un Frigo condiviso." },
+      { q: "Cos'è la lista della spesa automatica?", a: "È una funzione Pro. Quando segni un prodotto come consumato, FridgeUp! lo conta. Se finisci lo stesso prodotto tre volte in 30 giorni, torna da solo nella lista della spesa. Viene aggiunta anche una confezione multipla arrivata all'ultimo pezzo. Anche eliminare un prodotto prima della scadenza conta come finito; eliminarne uno scaduto no. La lista della spesa che compili tu resta gratis per tutti." },
+      { q: "Ho già Pro: devo pagare di nuovo per la lista della spesa automatica?", a: "No. È inclusa in Pro, che è un acquisto unico. Quello che consumi viene registrato anche senza Pro, quindi appena sblocchi Pro i prodotti che finisci spesso possono entrare subito nella lista." },
+      { q: "Cosa succede quando elimino un alimento scaduto?", a: "FridgeUp! ti chiede se aggiungerlo alla lista della spesa, a meno che non ci sia già (gratis per tutti). Con «Elimina tutti gli scaduti» puoi scegliere «Elimina e aggiungi alla lista della spesa» per farlo con tutti in una volta. I prodotti segnati «Data da controllare» non vengono mai tolti da «Elimina tutti gli scaduti», e la rimozione automatica aspetta almeno 14 giorni prima di toglierli." },
+      { q: "La lista della spesa è condivisa con il mio Frigo condiviso?", a: "No. Nella versione 1.4 il Frigo condiviso condivide la lista degli alimenti, mentre ognuno ha la propria lista della spesa." },
+      { q: "FridgeUp! legge la data di scadenza dal codice a barre?", a: "Solo da alcuni codici. Un normale codice a barre (EAN) non contiene la data: in quel caso fotografi la data come sempre. Alcuni prodotti, spesso quelli freschi, hanno anche un codice quadrato 2D (per esempio un GS1 DataMatrix) che contiene la data di scadenza: dalla versione 1.4 FridgeUp! legge da lì prodotto e data con una sola scansione." }
     ]
   },
   de: {
@@ -120,6 +152,16 @@ const S = {
       { q: "Kann ich ein Produkt zwischen Listen verschieben?", a: "Ja. Tippe auf das Produkt, w\u00e4hle unter \u201eVerschieben nach\u201c K\u00fchlschrank, Gefrierfach oder Vorrat und speichere. Getrennte Listen sind eine Pro-Funktion." },
       { q: "Gibt es eine Android-Version?", a: "Ja, FridgeUp! ist bei Google Play erh\u00e4ltlich. Wenn auf Android etwas nicht funktioniert, schreib an fridgeup.android@gmail.com." },
       { q: "Funktioniert der Barcode-Scan ohne Internet?", a: "Teilweise. Beim ersten Scan eines neuen Barcodes sucht FridgeUp! den Produktnamen online. Danach merkt sich die App den Namen auf deinem Handy und erkennt denselben Barcode auch ohne Verbindung. Wird ein Produkt nicht gefunden, gib den Namen einmal ein – auch er wird gemerkt. Auf iOS werden die Namen per iCloud zwischen deinen Geräten synchronisiert; auf Android bleiben sie auf dem Gerät." }
+    ],
+    faqNewTitle: "Neu in Version 1.4",
+    faqNew: [
+      { q: "Wie funktioniert die Einkaufsliste?", a: "Die Einkaufsliste ist für alle kostenlos. Öffne sie über den Einkaufswagen auf dem Hauptbildschirm, schreib auf, was du brauchst, und FridgeUp! sortiert es nach Abteilungen. Steht etwas schon auf der Liste, sagt dir die App Bescheid, statt es doppelt einzutragen. Hake ab, was du genommen hast: Es wandert nach „Im Korb“ und verschwindet ein paar Stunden später von selbst." },
+      { q: "Wie scanne ich Produkte im Laden?", a: "Tippe in der Einkaufsliste auf den Kamera-Button und scanne das Produkt wie gewohnt. Es landet direkt bei deinen Lebensmitteln zu Hause, nicht auf der Einkaufsliste. Wird das Datum im Laden nicht erkannt, wähle „Speichern, Datum zu Hause ändern“: Das Produkt wird als „Datum noch prüfen“ markiert, und bei eingeschalteten Benachrichtigungen erinnert dich FridgeUp! später daran. Ohne Verbindung wird das Produkt als „Produkt noch nicht erkannt“ gespeichert, und der Name wird erneut gesucht, sobald du wieder online bist. Diese beiden Möglichkeiten gibt es in einem Gemeinsamen Kühlschrank nicht." },
+      { q: "Was ist die automatische Einkaufsliste?", a: "Eine Pro-Funktion. Wenn du ein Produkt als verbraucht markierst, zählt FridgeUp! mit. Brauchst du dasselbe Produkt innerhalb von 30 Tagen dreimal auf, kommt es von selbst wieder auf die Einkaufsliste. Auch eine Mehrfachpackung beim letzten Stück wird hinzugefügt. Ein Produkt vor dem Ablaufdatum zu löschen, zählt ebenfalls als aufgebraucht; ein abgelaufenes zu löschen nicht. Die Einkaufsliste, die du selbst schreibst, bleibt für alle kostenlos." },
+      { q: "Ich habe schon Pro. Muss ich für die automatische Einkaufsliste noch einmal zahlen?", a: "Nein. Sie ist in Pro enthalten, und Pro ist ein Einmalkauf. Was du aufbrauchst, wird auch ohne Pro festgehalten – sobald du Pro freischaltest, können Produkte, die du oft aufbrauchst, sofort auf die Liste kommen." },
+      { q: "Was passiert, wenn ich abgelaufene Lebensmittel lösche?", a: "FridgeUp! fragt, ob das Produkt auf die Einkaufsliste soll – außer es steht schon drauf (für alle kostenlos). Bei „Alle abgelaufenen löschen“ kannst du „Löschen und auf die Einkaufsliste“ wählen, um das für alle auf einmal zu erledigen. Produkte mit „Datum noch prüfen“ werden von „Alle abgelaufenen löschen“ nie entfernt, und das automatische Entfernen wartet bei ihnen mindestens 14 Tage." },
+      { q: "Wird die Einkaufsliste mit meinem Gemeinsamen Kühlschrank geteilt?", a: "Nein. In Version 1.4 teilt der Gemeinsame Kühlschrank die Lebensmittelliste; die Einkaufsliste hat jede Person für sich." },
+      { q: "Kann FridgeUp! das Ablaufdatum aus dem Barcode lesen?", a: "Nur bei manchen Codes. Ein normaler Barcode (EAN) enthält kein Datum – dann fotografierst du das Datum wie gewohnt. Manche Produkte, oft frische, tragen zusätzlich einen quadratischen 2D-Code (zum Beispiel einen GS1 DataMatrix), der das Ablaufdatum enthält: Ab Version 1.4 liest FridgeUp! daraus Produkt und Datum mit einem einzigen Scan." }
     ]
   },
   fr: {
@@ -137,6 +179,16 @@ const S = {
       { q: "Puis-je déplacer un produit d'une liste à l'autre ?", a: "Oui. Touche le produit, choisis Frigo, Congélateur ou Garde-manger sous « Déplacer vers » et enregistre. Les listes séparées sont une fonction Pro." },
       { q: "Existe-t-il une version Android ?", a: "Oui, FridgeUp! est sur Google Play. Si quelque chose ne fonctionne pas sur Android, écris à fridgeup.android@gmail.com." },
       { q: "Le scan du code-barres fonctionne-t-il sans internet ?", a: "En partie. La première fois que tu scannes un nouveau code-barres, FridgeUp! cherche le nom du produit en ligne. Ensuite, il s'en souvient sur ton téléphone et reconnaît le même code-barres même sans connexion. Si le produit n'est pas trouvé, saisis le nom une fois : il sera lui aussi mémorisé. Sur iOS, ces noms se synchronisent entre tes appareils via iCloud ; sur Android, ils restent sur l'appareil." }
+    ],
+    faqNewTitle: "Nouveau dans la version 1.4",
+    faqNew: [
+      { q: "Comment fonctionne la liste de courses ?", a: "La liste de courses est gratuite pour tous. Ouvre-la avec le chariot sur l'écran principal, écris ce qu'il te faut et FridgeUp! la trie par rayons. Si un produit est déjà sur la liste, l'app te le dit au lieu de l'ajouter deux fois. Coche ce que tu as pris : il passe dans « Dans le panier » et disparaît tout seul quelques heures plus tard." },
+      { q: "Comment scanner des produits en magasin ?", a: "Dans la liste de courses, touche le bouton de l'appareil photo et scanne le produit comme d'habitude. Il va directement dans les aliments de la maison, pas dans la liste de courses. Si la date n'est pas lue en magasin, choisis « Enregistrer et modifier la date à la maison » : le produit est marqué « Date à vérifier » et, si les notifications sont activées, FridgeUp! te le rappelle plus tard. Sans connexion, le produit est enregistré comme « Produit à identifier » et son nom est recherché à nouveau dès que tu es de nouveau en ligne. Ces deux options ne sont pas disponibles dans un Frigo partagé." },
+      { q: "Qu'est-ce que la liste de courses automatique ?", a: "C'est une fonction Pro. Quand tu marques un produit comme consommé, FridgeUp! le compte. Si tu termines le même produit trois fois en 30 jours, il revient tout seul sur la liste de courses. Un lot arrivé à son dernier article est aussi ajouté. Supprimer un produit avant sa date de péremption compte aussi comme terminé ; supprimer un produit périmé, non. La liste de courses que tu remplis toi-même reste gratuite pour tous." },
+      { q: "J'ai déjà Pro. Dois-je payer à nouveau pour la liste de courses automatique ?", a: "Non. Elle est incluse dans Pro, qui est un achat unique. Ce que tu consommes est enregistré même sans Pro : dès que tu débloques Pro, les produits que tu termines souvent peuvent arriver tout de suite sur la liste." },
+      { q: "Que se passe-t-il quand je supprime un aliment périmé ?", a: "FridgeUp! te demande s'il faut l'ajouter à la liste de courses, sauf s'il y est déjà (gratuit pour tous). Avec « Supprimer tous les expirés », tu peux choisir « Supprimer et ajouter à la liste de courses » pour le faire pour tous d'un coup. Les produits marqués « Date à vérifier » ne sont jamais supprimés par « Supprimer tous les expirés », et la suppression automatique attend au moins 14 jours avant de les retirer." },
+      { q: "La liste de courses est-elle partagée avec mon Frigo partagé ?", a: "Non. Dans la version 1.4, le Frigo partagé partage la liste des aliments, et chacun garde sa propre liste de courses." },
+      { q: "FridgeUp! peut-il lire la date de péremption dans le code-barres ?", a: "Seulement dans certains codes. Un code-barres classique (EAN) ne contient pas la date : tu photographies alors la date comme d'habitude. Certains produits, souvent frais, portent aussi un code 2D carré (par exemple un GS1 DataMatrix) qui contient la date de péremption : à partir de la version 1.4, FridgeUp! y lit le produit et la date en un seul scan." }
     ]
   },
   es: {
@@ -154,6 +206,16 @@ const S = {
       { q: "¿Puedo mover un producto entre listas?", a: "Sí. Toca el producto, elige Nevera, Congelador o Despensa en «Mover a» y guarda. Las listas separadas son una función Pro." },
       { q: "¿Hay versión para Android?", a: "Sí, FridgeUp! está en Google Play. Si algo no funciona en Android, escribe a fridgeup.android@gmail.com." },
       { q: "¿El escaneo de códigos de barras funciona sin internet?", a: "En parte. La primera vez que escaneas un código nuevo, FridgeUp! busca el nombre del producto en línea. Después lo recuerda en tu teléfono y reconoce el mismo código aunque no tengas conexión. Si no encuentra el producto, escribe el nombre una vez y también se recordará. En iOS estos nombres se sincronizan entre tus dispositivos con iCloud; en Android se quedan en el dispositivo." }
+    ],
+    faqNewTitle: "Novedades de la versión 1.4",
+    faqNew: [
+      { q: "¿Cómo funciona la lista de la compra?", a: "La lista de la compra es gratis para todos. Ábrela con el carrito de la pantalla principal, escribe lo que necesitas y FridgeUp! la ordena por secciones. Si un producto ya está en la lista, la app te lo dice en lugar de añadirlo dos veces. Marca lo que ya llevas: pasa a «En el carro» y desaparece solo unas horas después." },
+      { q: "¿Cómo escaneo productos en la tienda?", a: "En la lista de la compra, toca el botón de la cámara y escanea el producto como siempre. Pasa directamente a los alimentos de casa, no a la lista de la compra. Si en la tienda no se lee la fecha, elige «Guardar y cambiar la fecha en casa»: el producto queda marcado como «Fecha por comprobar» y, con las notificaciones activadas, FridgeUp! te lo recuerda más tarde. Sin conexión, el producto se guarda como «Producto por identificar» y su nombre se vuelve a buscar cuando vuelvas a estar en línea. Estas dos opciones no están disponibles dentro de una Nevera compartida." },
+      { q: "¿Qué es la lista de la compra automática?", a: "Es una función Pro. Cuando marcas un producto como consumido, FridgeUp! lo cuenta. Si terminas el mismo producto tres veces en 30 días, vuelve solo a la lista de la compra. También se añade un paquete múltiple que llega a su última unidad. Eliminar un producto antes de que caduque también cuenta como terminado; eliminar uno caducado, no. La lista de la compra que escribes tú sigue siendo gratis para todos." },
+      { q: "Ya tengo Pro. ¿Tengo que pagar otra vez por la lista de la compra automática?", a: "No. Está incluida en Pro, que es una compra única. Lo que consumes se registra también sin Pro, así que en cuanto desbloqueas Pro los productos que terminas a menudo pueden entrar enseguida en la lista." },
+      { q: "¿Qué pasa cuando elimino un alimento caducado?", a: "FridgeUp! te pregunta si quieres añadirlo a la lista de la compra, salvo que ya esté (gratis para todos). Con «Eliminar todos los caducados» puedes elegir «Eliminar y añadir a la lista de la compra» para hacerlo con todos a la vez. Los productos marcados como «Fecha por comprobar» nunca se borran con «Eliminar todos los caducados», y la eliminación automática espera al menos 14 días antes de quitarlos." },
+      { q: "¿La lista de la compra se comparte con mi Nevera compartida?", a: "No. En la versión 1.4 la Nevera compartida comparte la lista de alimentos, y cada persona tiene su propia lista de la compra." },
+      { q: "¿Puede FridgeUp! leer la fecha de caducidad del código de barras?", a: "Solo de algunos códigos. Un código de barras normal (EAN) no contiene la fecha: entonces fotografías la fecha como siempre. Algunos productos, a menudo frescos, llevan además un código 2D cuadrado (por ejemplo, un GS1 DataMatrix) que incluye la fecha de caducidad: desde la versión 1.4, FridgeUp! lee de él el producto y la fecha con un solo escaneo." }
     ]
   },
   pt: {
@@ -171,6 +233,16 @@ const S = {
       { q: "Posso mover um produto entre listas?", a: "Sim. Toca no produto, escolhe Frigorífico, Congelador ou Despensa em «Mover para» e guarda. As listas separadas são uma funcionalidade Pro." },
       { q: "Existe versão para Android?", a: "Sim, o FridgeUp! está no Google Play. Se algo não funcionar no Android, escreve para fridgeup.android@gmail.com." },
       { q: "A leitura do código de barras funciona sem internet?", a: "Em parte. Da primeira vez que lês um código novo, o FridgeUp! procura o nome do produto online. Depois fica a lembrar-se dele no teu telemóvel e reconhece o mesmo código mesmo sem ligação. Se o produto não for encontrado, escreve o nome uma vez e ele também fica guardado. No iOS, estes nomes sincronizam entre os teus dispositivos através do iCloud; no Android ficam no dispositivo." }
+    ],
+    faqNewTitle: "Novidades da versão 1.4",
+    faqNew: [
+      { q: "Como funciona a lista de compras?", a: "A lista de compras é grátis para todos. Abre-a com o carrinho no ecrã principal, escreve o que precisas e o FridgeUp! arruma-a por secções. Se um produto já estiver na lista, a app avisa-te em vez de o adicionar duas vezes. Marca o que já tens: passa para «No carrinho» e desaparece sozinho algumas horas depois." },
+      { q: "Como leio produtos na loja?", a: "Na lista de compras, toca no botão da câmara e lê o produto como de costume. Vai diretamente para os alimentos de casa, não para a lista de compras. Se a data não for lida na loja, escolhe «Guardar e alterar a data em casa»: o produto fica marcado como «Data por verificar» e, com as notificações ativas, o FridgeUp! lembra-te mais tarde. Sem ligação, o produto é guardado como «Produto por identificar» e o nome volta a ser procurado quando estiveres novamente online. Estas duas opções não estão disponíveis num Frigorífico partilhado." },
+      { q: "O que é a lista de compras automática?", a: "É uma funcionalidade Pro. Quando marcas um produto como consumido, o FridgeUp! conta-o. Se acabares o mesmo produto três vezes em 30 dias, ele volta sozinho para a lista de compras. Uma embalagem múltipla que chega à última unidade também é adicionada. Eliminar um produto antes de expirar também conta como acabado; eliminar um fora de prazo, não. A lista de compras que preenches tu continua grátis para todos." },
+      { q: "Já tenho o Pro. Tenho de pagar outra vez pela lista de compras automática?", a: "Não. Está incluída no Pro, que é uma compra única. O que consomes é registado mesmo sem o Pro, por isso, assim que desbloqueares o Pro, os produtos que acabas muitas vezes podem entrar logo na lista." },
+      { q: "O que acontece quando elimino um alimento fora de prazo?", a: "O FridgeUp! pergunta-te se o queres adicionar à lista de compras, a não ser que já lá esteja (grátis para todos). Com «Eliminar todos os caducados» podes escolher «Eliminar e adicionar à lista de compras» para o fazer com todos de uma vez. Os produtos marcados «Data por verificar» nunca são apagados por «Eliminar todos os caducados», e a remoção automática espera pelo menos 14 dias antes de os retirar." },
+      { q: "A lista de compras é partilhada com o meu Frigorífico partilhado?", a: "Não. Na versão 1.4, o Frigorífico partilhado partilha a lista de alimentos, e cada pessoa tem a sua própria lista de compras." },
+      { q: "O FridgeUp! consegue ler a data de validade a partir do código de barras?", a: "Só a partir de alguns códigos. Um código de barras normal (EAN) não contém a data: nesse caso fotografas a data como de costume. Alguns produtos, muitas vezes frescos, têm também um código 2D quadrado (por exemplo, um GS1 DataMatrix) com a data de validade: a partir da versão 1.4, o FridgeUp! lê dele o produto e a data numa só leitura." }
     ]
   }
 };
@@ -197,7 +269,7 @@ class Component extends DCLogic {
     const lang = this.state.lang || this.props.defaultLang || "en";
     const t = S[lang] || S.en;
     return {
-      lang, t, faq: t.faq,
+      lang, t, faq: t.faq, faqNew: t.faqNew,
       setEn: () => this.pick("en"),
       setIt: () => this.pick("it"),
       setDe: () => this.pick("de"),
