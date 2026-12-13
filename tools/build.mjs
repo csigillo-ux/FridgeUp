@@ -12,6 +12,7 @@
 //   /index.html            + /support/index.html            (English)
 //   /it/ /de/ /fr/ /es/ /pt/  + the same under each language
 //   /sitemap.xml  /robots.txt  /supporto.html (redirect stub)
+//   guide pages from src/guides/*.html, e.g. /it/guide/conservazione-alimenti/
 //
 // No dependencies. Needs Node 18+.
 
@@ -240,7 +241,7 @@ function jsonLd(lang, description) {
   );
 }
 
-function page({ lang, kind, title, description, ogTitle, ogDescription, canonicalPath, altFn, css, body, ld }) {
+function page({ lang, kind, title, description, ogTitle, ogDescription, canonicalPath, altFn, altLinks, css, extraCss = EXTRA_CSS, body, ld, ogType = "website", extraMeta = "" }) {
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -249,24 +250,24 @@ function page({ lang, kind, title, description, ogTitle, ogDescription, canonica
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${SITE}${canonicalPath}" />
-${altFn ? alternates(altFn) : ""}
+${altLinks !== undefined ? altLinks : altFn ? alternates(altFn) : ""}
 <link rel="icon" href="/assets/icon.jpg" />
 <link rel="apple-touch-icon" href="/assets/icon.jpg" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="${ogType}" />
 <meta property="og:site_name" content="FridgeUp!" />
 <meta property="og:title" content="${esc(ogTitle)}" />
 <meta property="og:description" content="${esc(ogDescription)}" />
 <meta property="og:image" content="${SITE}/assets/og-image.jpg" />
 <meta property="og:url" content="${SITE}${canonicalPath}" />
 <meta property="og:locale" content="${OG_LOCALE[lang]}" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary_large_image" />${extraMeta ? "\n" + extraMeta : ""}
 ${kind === "home" ? `<meta name="apple-itunes-app" content="app-id=${APPLE_APP_ID}" />` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 ${css.trim()}
-${EXTRA_CSS.trim()}
+${extraCss.trim()}
 </style>${ld ? `\n<script type="application/ld+json">\n${ld}\n</script>` : ""}
 </head>
 <body>
@@ -282,6 +283,152 @@ function write(rel, content) {
   fs.writeFileSync(file, content);
   console.log("wrote", rel);
 }
+
+// ---------- guides (informational articles) ----------
+// Each guide is one file per language in src/guides/, named <name>.<lang>.html.
+// The file starts with a JSON header in an HTML comment (<!--guide {...} -->)
+// followed by the article body in plain HTML (h2/h3/p/ul/table...).
+// Translations of the same guide share the same "key": the build links them
+// with hreflang automatically. A language is only published when its file
+// exists: no empty pages, no machine translations.
+// Interface texts of the guide layout, per language. Add a language here
+// before adding the first guide written in it.
+const GUIDE_UI = {
+  it: {
+    home: "FridgeUp!",
+    breadcrumbLabel: "Percorso",
+    toc: "In questa guida",
+    published: "Pubblicata il",
+    updated: "Ultimo aggiornamento",
+    by: "Di",
+    authorNote: "sviluppatore di FridgeUp!",
+    support: "Supporto",
+    privacy: "Privacy policy",
+    footTag: "Tieni d'occhio le scadenze, butta via meno.",
+    langLabel: "Lingua",
+    footGuide: "Guida: conservare gli alimenti",
+    months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+  }
+};
+
+const GUIDE_REQUIRED = ["key", "lang", "path", "title", "description", "h1", "intro", "datePublished", "dateModified", "author"];
+
+function loadGuides() {
+  const dir = path.join(ROOT, "src", "guides");
+  if (!fs.existsSync(dir)) return [];
+  const guides = [];
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (!name.endsWith(".html")) continue;
+    const raw = fs.readFileSync(path.join(dir, name), "utf8");
+    const m = raw.match(/^\s*<!--guide\s*([\s\S]*?)-->\s*([\s\S]*)$/);
+    if (!m) throw new Error(`src/guides/${name}: missing <!--guide {...} --> header`);
+    const meta = JSON.parse(m[1]);
+    for (const k of GUIDE_REQUIRED) if (!meta[k]) throw new Error(`src/guides/${name}: "${k}" missing in header`);
+    if (!GUIDE_UI[meta.lang]) throw new Error(`src/guides/${name}: no GUIDE_UI texts for "${meta.lang}"`);
+    if (!/^\/[a-z]{2}\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(meta.path)) throw new Error(`src/guides/${name}: bad path ${meta.path}`);
+    if (!meta.path.startsWith(`/${meta.lang}/`)) throw new Error(`src/guides/${name}: path must start with /${meta.lang}/`);
+    for (const d of ["datePublished", "dateModified"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(meta[d])) throw new Error(`src/guides/${name}: ${d} must be YYYY-MM-DD`);
+    const body = m[2].trim();
+    // every h2 needs an id: it becomes an entry of the table of contents
+    const toc = [];
+    for (const h of body.matchAll(/<h2([^>]*)>([\s\S]*?)<\/h2>/g)) {
+      const id = (h[1].match(/\bid="([^"]+)"/) || [])[1];
+      if (!id) throw new Error(`src/guides/${name}: <h2> without id: ${h[2]}`);
+      toc.push({ id, text: h[2].replace(/<[^>]+>/g, "").trim() });
+    }
+    // in-page anchors must exist
+    const ids = new Set([...body.matchAll(/\bid="([^"]+)"/g)].map((x) => x[1]));
+    for (const a of body.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a[1])) throw new Error(`src/guides/${name}: broken anchor #${a[1]}`);
+    if (/<h1[\s>]/.test(body)) throw new Error(`src/guides/${name}: the body must not contain <h1> (the layout adds it)`);
+    guides.push({ ...meta, file: name, body, toc });
+  }
+  const seen = new Set();
+  for (const g of guides) {
+    if (seen.has(g.path)) throw new Error(`duplicate guide path ${g.path}`);
+    seen.add(g.path);
+    if (guides.some((o) => o !== g && o.key === g.key && o.lang === g.lang)) throw new Error(`two "${g.lang}" files for guide "${g.key}"`);
+  }
+  return guides;
+}
+
+const guideTranslations = (g) => GUIDES.filter((o) => o.key === g.key).sort((a, b) => LANGS.indexOf(a.lang) - LANGS.indexOf(b.lang));
+
+function guideAlternates(g) {
+  const tr = guideTranslations(g);
+  if (tr.length < 2) return ""; // a single language: no hreflang alternates
+  const links = tr.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="${SITE}${o.path}" />`);
+  const en = tr.find((o) => o.lang === "en");
+  if (en) links.push(`<link rel="alternate" hreflang="x-default" href="${SITE}${en.path}" />`);
+  return links.join("\n");
+}
+
+function formatDate(iso, lang) {
+  const [y, mo, d] = iso.split("-").map(Number);
+  return `${d} ${GUIDE_UI[lang].months[mo - 1]} ${y}`;
+}
+
+function guideLd(g) {
+  const url = SITE + g.path;
+  const author = { "@type": "Person", name: g.author, url: SITE + homePath(g.lang) + "#story" };
+  return JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": url + "#article",
+          headline: g.h1,
+          description: g.description,
+          inLanguage: g.lang,
+          url,
+          mainEntityOfPage: url,
+          datePublished: g.datePublished,
+          dateModified: g.dateModified,
+          author,
+          publisher: author,
+          image: `${SITE}/assets/og-image.jpg`
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: GUIDE_UI[g.lang].home, item: SITE + homePath(g.lang) },
+            { "@type": "ListItem", position: 2, name: g.h1, item: url }
+          ]
+        }
+      ]
+    },
+    null,
+    2
+  );
+}
+
+// Fills {{ key }} (escaped) and {{{ key }}} (raw HTML) in the guide layout.
+function fillLayout(tpl, vals) {
+  return tpl
+    .replace(/\{\{\{\s*(\w+)\s*\}\}\}/g, (_, k) => {
+      if (!(k in vals)) throw new Error(`guide-layout: unknown {{{ ${k} }}}`);
+      return vals[k];
+    })
+    .replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, k) => {
+      const v = resolve(vals, k);
+      if (v === undefined) throw new Error(`guide-layout: unknown {{ ${k} }}`);
+      return esc(v);
+    });
+}
+
+function loadGuideLayout() {
+  const html = fs.readFileSync(path.join(ROOT, "src", "guide-layout.html"), "utf8");
+  const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [, ""])[1];
+  const body = html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<!--[\s\S]*?-->/g, "").trim();
+  return { css, body };
+}
+
+const GUIDES = loadGuides();
+// Footer link on home and support pages: only in languages that have a guide.
+const guideLinkFor = (lang) => {
+  const g = GUIDES.find((o) => o.lang === lang);
+  return g ? { href: g.path, label: GUIDE_UI[lang].footGuide } : false;
+};
 
 // ---------- build ----------
 const home = loadSource("home.html");
@@ -305,7 +452,7 @@ for (const lang of LANGS) {
       };
     });
     const scope = {
-      lang, t, reviews, trust: t.trust, features: t.features,
+      lang, t, reviews, trust: t.trust, features: t.features, guideLink: guideLinkFor(lang),
       steps: t.steps, proItems: t.proItems, sharedSteps: t.sharedSteps,
       cap1: t.screens[0].caption, cap2: t.screens[1].caption, cap3: t.screens[2].caption,
       cap4: t.screens[3].caption, cap5: t.screens[4].caption, cap6: t.screens[5].caption,
@@ -325,7 +472,7 @@ for (const lang of LANGS) {
   // support
   {
     const t = support.S[lang];
-    const scope = { lang, t, faq: t.faq };
+    const scope = { lang, t, faq: t.faq, guideLink: guideLinkFor(lang) };
     const body = render(prepareTemplate(support.template, "support", lang), scope);
     const title = `FridgeUp! — ${t.title}`;
     const description = lang === "en"
@@ -336,6 +483,38 @@ for (const lang of LANGS) {
       canonicalPath: supportPath(lang), altFn: supportPath, css: support.css, body
     });
     write(lang === "en" ? "support/index.html" : `${lang}/support/index.html`, html);
+  }
+}
+
+// guide pages
+if (GUIDES.length) {
+  const layout = loadGuideLayout();
+  for (const g of GUIDES) {
+    const ui = GUIDE_UI[g.lang];
+    const tr = guideTranslations(g);
+    const langNav = tr.length < 2 ? "" :
+      `<nav class="g-langs" aria-label="${esc(ui.langLabel)}">` +
+      tr.map((o) => `<a class="pill${o.lang === g.lang ? " on" : ""}" href="${o.path}" hreflang="${o.lang}" lang="${o.lang}"${o.lang === g.lang ? ' aria-current="true"' : ""}>${o.lang.toUpperCase()}</a>`).join("") +
+      `</nav>`;
+    const toc = g.toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join("\n");
+    const body = fillLayout(layout.body, {
+      ui, g, langNav, toc, content: g.body,
+      homeHref: homePath(g.lang), supportHref: supportPath(g.lang),
+      published: formatDate(g.datePublished, g.lang), updated: formatDate(g.dateModified, g.lang),
+      badgeApple: `/assets/appstore-${g.lang}.svg`, badgeGoogle: `/assets/googleplay-${g.lang}.svg`
+    });
+    const extraMeta = [
+      `<meta property="article:published_time" content="${g.datePublished}" />`,
+      `<meta property="article:modified_time" content="${g.dateModified}" />`,
+      `<meta name="author" content="${esc(g.author)}" />`
+    ].join("\n");
+    const html = page({
+      lang: g.lang, kind: "guide", title: g.title, description: g.description,
+      ogTitle: g.ogTitle || g.title, ogDescription: g.ogDescription || g.description,
+      canonicalPath: g.path, altLinks: guideAlternates(g),
+      css: layout.css, extraCss: "", body, ld: guideLd(g), ogType: "article", extraMeta
+    });
+    write(g.path.slice(1) + "index.html", html);
   }
 }
 
@@ -364,6 +543,13 @@ for (const fn of [homePath, supportPath]) {
     alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${fn("en")}"/>`);
     urls.push(`  <url>\n    <loc>${SITE}${fn(l)}</loc>\n${alts.join("\n")}\n  </url>`);
   }
+}
+for (const g of GUIDES) {
+  const tr = guideTranslations(g);
+  const alts = tr.length < 2 ? [] : tr.map((o) => `    <xhtml:link rel="alternate" hreflang="${o.lang}" href="${SITE}${o.path}"/>`);
+  const en = tr.find((o) => o.lang === "en");
+  if (tr.length > 1 && en) alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en.path}"/>`);
+  urls.push(`  <url>\n    <loc>${SITE}${g.path}</loc>\n    <lastmod>${g.dateModified}</lastmod>${alts.length ? "\n" + alts.join("\n") : ""}\n  </url>`);
 }
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

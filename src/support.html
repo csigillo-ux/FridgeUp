@@ -60,7 +60,8 @@ a:hover { color: #1e2140; }
       </div>
     </div>
 
-    <div style="margin: 40px 0 60px; display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px;">
+    <div style="margin: 40px 0 60px; display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px;"><sc-if value="{{ guideLink }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ guideLink.href }}">{{ guideLink.label }}</a></sc-if>
       <a href="https://csigillo-ux.github.io/fridgeup-privacy/" target="_blank" rel="noopener">{{ t.privacy }}</a>
       <a href="https://apps.apple.com/ch/app/fridgeup/id6779924343?l=en-GB" target="_blank" rel="noopener">App Store</a>
       <a href="https://play.google.com/store/apps/details?id=com.csigillo.fridgeup" target="_blank" rel="noopener">Google Play</a>

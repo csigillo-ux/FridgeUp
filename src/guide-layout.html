@@ -1,0 +1,113 @@
+<!--
+  Layout shared by every guide page (src/guides/*.html).
+  tools/build.mjs fills {{ value }} (escaped text) and {{{ value }}} (HTML).
+  Interface texts come from GUIDE_UI in tools/build.mjs; the article itself
+  ({{{ content }}}) and its metadata ({{ g.* }}) come from the guide file.
+-->
+<style>
+body { margin: 0; background: #eef0f9; -webkit-font-smoothing: antialiased; }
+a { color: #3a3f6b; }
+a:hover { color: #1e2140; }
+.g-page { font-family: 'Schibsted Grotesk', 'Helvetica Neue', Helvetica, sans-serif; color: #1e2140; min-height: 100vh; background-color: #eef0f9; background-image: radial-gradient(90% 40% at 10% 0%, #b7cdee 0%, rgba(183,205,238,0) 60%), radial-gradient(85% 35% at 95% 6%, #dcc4ea 0%, rgba(220,196,234,0) 62%), linear-gradient(180deg, #cdd5f0 0%, #ded4ee 12%, #eff0f8 30%, #eff0f8 100%); background-repeat: no-repeat; background-size: 100% 100%; }
+.g-wrap { max-width: 780px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+.g-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 26px; }
+.g-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.g-logo img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+.g-logo span { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #1e2140; }
+.g-langs { display: flex; gap: 4px; }
+.pill { display: inline-block; padding: 6px 12px; border-radius: 999px; color: #6a6f96; font-size: 13px; font-weight: 500; text-decoration: none; }
+.pill.on { background: rgba(255,255,255,.78); color: #1e2140; font-weight: 600; }
+.g-crumbs { margin: clamp(40px, 7vw, 72px) 0 0; font-size: 14.5px; color: #6a6f96; }
+.g-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.g-crumbs li + li::before { content: "›"; margin-right: 6px; }
+.g-crumbs a { color: #6a6f96; text-decoration: none; }
+.g-head h1 { margin: 14px 0 18px; font-size: clamp(32px, 5vw, 50px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.g-intro { margin: 0 0 18px; font-size: 18.5px; line-height: 1.55; color: #3a3f6b; text-wrap: pretty; }
+.g-meta { margin: 0; font-size: 14.5px; line-height: 1.6; color: #6a6f96; }
+.g-toc { margin: 32px 0 0; background: #fff; border: 1px solid #e7e5f0; border-radius: 18px; padding: 22px 24px; }
+.g-toc h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6f96; }
+.g-toc ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 16px; line-height: 1.4; }
+.g-toc a { text-decoration: none; }
+.g-toc a:hover { text-decoration: underline; }
+.g-body { font-size: 17px; line-height: 1.65; color: #2c3058; padding-bottom: 20px; }
+.g-body h2 { margin: 56px 0 14px; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.025em; color: #1e2140; scroll-margin-top: 16px; }
+.g-body h3 { margin: 30px 0 8px; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; color: #1e2140; scroll-margin-top: 16px; }
+.g-body p { margin: 0 0 14px; text-wrap: pretty; }
+.g-body ul, .g-body ol { margin: 0 0 16px; padding-left: 24px; }
+.g-body li { margin: 0 0 6px; }
+.g-body a { text-decoration: underline; text-underline-offset: 2px; }
+.g-body sup a { text-decoration: none; font-size: 12px; font-weight: 600; padding: 0 2px; }
+.g-short { background: #fff; border: 1px solid #e7e5f0; border-left: 4px solid #8f9ad8; border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+.g-short p:last-child { margin-bottom: 0; }
+.g-note { background: #f6f3fb; border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; font-size: 16px; color: #3a3f6b; }
+.g-note p:last-child { margin-bottom: 0; }
+.g-table { overflow-x: auto; margin: 0 0 18px; border: 1px solid #e7e5f0; border-radius: 14px; background: #fff; }
+.g-table table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 15.5px; line-height: 1.45; }
+.g-table caption { text-align: left; padding: 12px 16px 4px; font-weight: 600; color: #1e2140; }
+.g-table th, .g-table td { text-align: left; vertical-align: top; padding: 10px 16px; border-top: 1px solid #eeecf5; }
+.g-table thead th { border-top: none; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #6a6f96; font-weight: 600; }
+.g-faq h3 { margin-top: 24px; }
+.g-sources { font-size: 15px; line-height: 1.55; }
+.g-sources li { margin-bottom: 10px; word-break: break-word; }
+.g-foot { margin-top: 56px; border-top: 1px solid #e2e0ee; padding: 36px 0 48px; font-size: 15px; color: #6a6f96; }
+.g-foot-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 18px; }
+.g-foot-row a { text-decoration: none; }
+.g-badges { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+.g-badges img { height: 40px; width: auto; display: block; }
+@media (max-width: 599px) {
+  .g-body { font-size: 16.5px; }
+  .g-toc { padding: 18px 18px; }
+}
+</style>
+<div class="g-page">
+  <div class="g-wrap">
+    <header class="g-top">
+      <a class="g-logo" href="{{ homeHref }}">
+        <img src="/assets/icon.jpg" alt="" width="36" height="36" />
+        <span>FridgeUp!</span>
+      </a>
+      {{{ langNav }}}
+    </header>
+
+    <nav class="g-crumbs" aria-label="{{ ui.breadcrumbLabel }}">
+      <ol>
+        <li><a href="{{ homeHref }}">{{ ui.home }}</a></li>
+        <li aria-current="page">{{ g.h1 }}</li>
+      </ol>
+    </nav>
+
+    <main>
+      <article>
+        <header class="g-head">
+          <h1>{{ g.h1 }}</h1>
+          <p class="g-intro">{{ g.intro }}</p>
+          <p class="g-meta">{{ ui.by }} <a href="{{ homeHref }}#story">{{ g.author }}</a>, {{ ui.authorNote }} · {{ ui.published }} <time datetime="{{ g.datePublished }}">{{ published }}</time> · {{ ui.updated }}: <time datetime="{{ g.dateModified }}">{{ updated }}</time></p>
+        </header>
+
+        <nav class="g-toc" aria-labelledby="g-toc-title">
+          <h2 id="g-toc-title">{{ ui.toc }}</h2>
+          <ol>
+{{{ toc }}}
+          </ol>
+        </nav>
+
+        <div class="g-body">
+{{{ content }}}
+        </div>
+      </article>
+    </main>
+
+    <footer class="g-foot">
+      <div class="g-badges">
+        <a href="https://apps.apple.com/ch/app/fridgeup/id6779924343?l=en-GB" target="_blank" rel="noopener"><img src="{{ badgeApple }}" alt="App Store" height="40" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.csigillo.fridgeup" target="_blank" rel="noopener"><img src="{{ badgeGoogle }}" alt="Google Play" height="40" /></a>
+      </div>
+      <div class="g-foot-row">
+        <a href="{{ homeHref }}">FridgeUp!</a>
+        <a href="{{ supportHref }}">{{ ui.support }}</a>
+        <a href="https://csigillo-ux.github.io/fridgeup-privacy/" target="_blank" rel="noopener">{{ ui.privacy }}</a>
+      </div>
+      <div>{{ ui.footTag }} · © 2026 Carmelo Sigilló · Bülach (Schweiz)</div>
+    </footer>
+  </div>
+</div>
