@@ -120,4 +120,8 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://fridgeup.app/pt/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fridgeup.app/support/"/>
   </url>
+  <url>
+    <loc>https://fridgeup.app/it/guide/conservazione-alimenti/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
 </urlset>
