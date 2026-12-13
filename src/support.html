@@ -48,7 +48,11 @@ a:hover { color: #1e2140; }
           <h2 style="margin: 0 0 9px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600;">{{ q.q }}</h2>
           <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4a4f7a; text-wrap: pretty;">{{ q.a }}</p>
         </div>
-      </sc-for>
+      </sc-for><sc-if value="{{ guideLink }}" hint-placeholder-val="{{ false }}">
+        <div style="background: #f6f3fb; border: 1px solid #e7e5f0; border-radius: 18px; padding: 24px 24px 26px;">
+          <h2 style="margin: 0 0 9px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600;">{{ guideLink.title }}</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4a4f7a; text-wrap: pretty;">{{ guideLink.body }} <a href="{{ guideLink.href }}" style="text-decoration: underline; font-weight: 600;">{{ guideLink.cta }}</a></p>
+        </div></sc-if>
     </div>
 
     <div style="margin: clamp(48px, 6vw, 72px) 0 0; background: linear-gradient(160deg, #b9cdec 0%, #c6cdf0 45%, #ddc9ec 100%); border-radius: 24px; padding: clamp(30px, 4vw, 46px);">

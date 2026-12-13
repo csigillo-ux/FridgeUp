@@ -307,6 +307,10 @@ const GUIDE_UI = {
     footTag: "Tieni d'occhio le scadenze, butta via meno.",
     langLabel: "Lingua",
     footGuide: "Guida: conservare gli alimenti",
+    // box in the support page, in languages that have a guide
+    supportGuideTitle: "Come conservare gli alimenti",
+    supportGuideBody: "Frigorifero, freezer, dispensa e la differenza tra «da consumarsi entro» e «da consumarsi preferibilmente entro», con le fonti ufficiali.",
+    supportGuideCta: "Leggi la guida",
     months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
   }
 };
@@ -427,7 +431,8 @@ const GUIDES = loadGuides();
 // Footer link on home and support pages: only in languages that have a guide.
 const guideLinkFor = (lang) => {
   const g = GUIDES.find((o) => o.lang === lang);
-  return g ? { href: g.path, label: GUIDE_UI[lang].footGuide } : false;
+  const ui = GUIDE_UI[lang];
+  return g ? { href: g.path, label: ui.footGuide, title: ui.supportGuideTitle, body: ui.supportGuideBody, cta: ui.supportGuideCta } : false;
 };
 
 // ---------- build ----------
