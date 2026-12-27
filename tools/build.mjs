@@ -40,8 +40,8 @@ const HOME_SEO = {
     ogDescription: "FridgeUp! is a food expiry tracker for your fridge, freezer and pantry. Scan a barcode, photograph the expiry date and get reminders before food goes bad."
   },
   it: {
-    title: "FridgeUp! — App per le scadenze alimentari, con promemoria",
-    description: "Controlla le scadenze alimentari di frigo, freezer e dispensa: scansiona il codice a barre, fotografa la data e ricevi un promemoria. Meno spreco, gratis su iOS e Android.",
+    title: "App scadenze alimenti: frigo, freezer, dispensa | FridgeUp!",
+    description: "Scansiona il codice a barre, fotografa la scadenza e ricevi un promemoria prima che il cibo vada a male. Gratis, senza account, per iOS e Android.",
     ogTitle: "FridgeUp! — Controlla le scadenze alimentari. Spreca meno cibo."
   },
   de: {
@@ -55,8 +55,8 @@ const HOME_SEO = {
     ogTitle: "FridgeUp! — Suis les dates de péremption. Gaspille moins de nourriture."
   },
   es: {
-    title: "FridgeUp! — Controla las fechas de caducidad con avisos",
-    description: "Controla las fechas de caducidad de nevera, congelador y despensa: escanea el código de barras, fotografía la fecha y recibe un aviso. Gratis en iOS y Android.",
+    title: "App para controlar la caducidad de alimentos | FridgeUp!",
+    description: "Controla la caducidad o el vencimiento de tus alimentos: escanea el código, fotografía la fecha y recibe un aviso. Gratis y sin cuenta, en iOS y Android.",
     ogTitle: "FridgeUp! — Controla las fechas de caducidad. Desperdicia menos comida."
   },
   pt: {
